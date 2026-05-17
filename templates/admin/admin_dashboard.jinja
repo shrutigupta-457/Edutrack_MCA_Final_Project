@@ -1,0 +1,225 @@
+{% extends "base.jinja" %}
+
+{% block title %}Admin Dashboard - EduTrack ERP{% endblock %}
+
+{% block content %}
+<!-- Top Header Section -->
+<div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+    <h2 class="h3 mb-0 text-gray-800"><i class="fa-solid fa-gauge text-primary me-2"></i> Admin Dashboard</h2>
+    <a href="{{ url_for('add_student') }}" class="btn btn-premium px-4 rounded-pill py-2 shadow-sm font-weight-bold">
+        <i class="fa-solid fa-plus me-1"></i> Add New Student
+    </a>
+</div>
+
+<!-- Key Statistics Cards -->
+<div class="row g-3 mb-4">
+    <!-- Stat 1: Total Students -->
+    <div class="col-sm-6 col-md-4 col-lg-2-4" style="flex: 1; min-width: 190px;">
+        <div class="card card-premium shadow-sm border-0 h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted text-uppercase small font-weight-bold d-block mb-1">Students</span>
+                    <h3 class="h2 mb-0 font-weight-bold text-primary">{{ total }}</h3>
+                </div>
+                <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; font-size: 1.3rem;">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Stat 2: Avg Attendance -->
+    <div class="col-sm-6 col-md-4 col-lg-2-4" style="flex: 1; min-width: 190px;">
+        <div class="card card-premium shadow-sm border-0 h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted text-uppercase small font-weight-bold d-block mb-1">Avg Attendance</span>
+                    <h3 class="h2 mb-0 font-weight-bold text-success">{{ avg_attendance }}%</h3>
+                </div>
+                <div class="rounded-circle bg-success-subtle text-success d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; font-size: 1.3rem;">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stat 3: Top Performers -->
+    <div class="col-sm-6 col-md-4 col-lg-2-4" style="flex: 1; min-width: 190px;">
+        <div class="card card-premium shadow-sm border-0 h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted text-uppercase small font-weight-bold d-block mb-1">Top Performers</span>
+                    <h3 class="h2 mb-0 font-weight-bold text-warning">{{ top_performers }}</h3>
+                </div>
+                <div class="rounded-circle bg-warning-subtle text-warning d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; font-size: 1.3rem;">
+                    <i class="fa-solid fa-star"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stat 4: Avg Marks -->
+    <div class="col-sm-6 col-md-4 col-lg-2-4" style="flex: 1; min-width: 190px;">
+        <div class="card card-premium shadow-sm border-0 h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted text-uppercase small font-weight-bold d-block mb-1">Avg Marks</span>
+                    <h3 class="h2 mb-0 font-weight-bold text-info">{{ avg_marks }}</h3>
+                </div>
+                <div class="rounded-circle bg-info-subtle text-info d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; font-size: 1.3rem;">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stat 5: Teachers -->
+    <div class="col-sm-6 col-md-4 col-lg-2-4" style="flex: 1; min-width: 190px;">
+        <div class="card card-premium shadow-sm border-0 h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted text-uppercase small font-weight-bold d-block mb-1">Teachers</span>
+                    <h3 class="h2 mb-0 font-weight-bold text-danger">{{ total_teachers }}</h3>
+                </div>
+                <div class="rounded-circle bg-danger-subtle text-danger d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; font-size: 1.3rem;">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ERP Quick Actions Grid -->
+<div class="card card-premium shadow-sm border-0 mb-4 overflow-hidden">
+    <div class="card-header bg-white border-0 py-3">
+        <h3 class="h5 font-weight-bold text-dark mb-0"><i class="fa-solid fa-bolt text-warning me-1"></i> ERP Quick Setup</h3>
+    </div>
+    <div class="card-body p-4 bg-light-subtle border-top">
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ url_for('add_department') }}" class="btn btn-outline-secondary btn-sm px-3 rounded-pill"><i class="fa-solid fa-building me-1"></i> Add Department</a>
+            <a href="{{ url_for('add_course') }}" class="btn btn-outline-secondary btn-sm px-3 rounded-pill"><i class="fa-solid fa-book me-1"></i> Add Course</a>
+            <a href="{{ url_for('add_teacher') }}" class="btn btn-outline-secondary btn-sm px-3 rounded-pill"><i class="fa-solid fa-chalkboard-user me-1"></i> Add Teacher</a>
+            <a href="{{ url_for('add_subject') }}" class="btn btn-outline-secondary btn-sm px-3 rounded-pill"><i class="fa-solid fa-book-open me-1"></i> Add Subject</a>
+            <a href="{{ url_for('add_exam') }}" class="btn btn-outline-secondary btn-sm px-3 rounded-pill"><i class="fa-solid fa-file-pen me-1"></i> Add Exam</a>
+            <a href="{{ url_for('add_timetable') }}" class="btn btn-outline-secondary btn-sm px-3 rounded-pill"><i class="fa-solid fa-clock me-1"></i> Add Timetable</a>
+            <a href="{{ url_for('view_timetable') }}" class="btn btn-primary btn-sm px-3 rounded-pill"><i class="fa-solid fa-calendar-days me-1"></i> View Timetable</a>
+            <a href="{{ url_for('export_students') }}" class="btn btn-success btn-sm px-3 rounded-pill"><i class="fa-solid fa-file-csv me-1"></i> Export Roster (CSV)</a>
+        </div>
+    </div>
+</div>
+
+<!-- Student Roster Directory -->
+<div class="card card-premium shadow-sm border-0 mb-4 overflow-hidden">
+    <div class="card-header bg-white border-0 py-3 d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <h3 class="h5 font-weight-bold text-dark mb-0"><i class="fa-solid fa-graduation-cap text-primary me-1"></i> Student Directory</h3>
+        <form method="GET" action="{{ url_for('admin_dashboard') }}" class="d-flex gap-2">
+            <div class="input-group input-group-sm">
+                <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                <input type="text" name="q" value="{{ query or '' }}" class="form-control border-start-0 ps-0" placeholder="Search by name..." style="min-width: 200px;">
+            </div>
+            <button type="submit" class="btn btn-secondary btn-sm px-3">Search</button>
+            {% if query %}
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary btn-sm">Reset</a>
+            {% endif %}
+        </form>
+    </div>
+    
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light py-3 border-bottom border-2">
+                <tr>
+                    <th class="ps-4">Student Name</th>
+                    <th>Department</th>
+                    <th>Course / Year</th>
+                    <th>Attendance</th>
+                    <th>Overall Marks</th>
+                    <th class="text-end pe-4">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr style="height: 65px;">
+                    <td class="ps-4">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center shadow-xs font-weight-bold" style="width: 36px; height: 36px;">
+                                {{ student.name[0].upper() }}
+                            </div>
+                            <div>
+                                <h5 class="h6 mb-0 font-weight-bold text-dark">{{ student.name }}</h5>
+                                <small class="text-muted">ID: EDU-{{ '%04d' % student.id }}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="badge bg-secondary-subtle text-secondary py-2 px-3 rounded-pill">{{ student.dept.name if student.dept else 'N/A' }}</span></td>
+                    <td>
+                        <div class="font-weight-bold text-dark">{{ student.course_ref.name if student.course_ref else 'N/A' }}</div>
+                        <small class="text-muted">{{ student.year }}</small>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="progress flex-grow-1" style="height: 6px; min-width: 80px;">
+                                <div class="progress-bar {% if student.attendance >= 75 %}bg-success{% else %}bg-danger{% endif %}" role="progressbar" style="width: {{ student.attendance }}%" aria-valuenow="{{ student.attendance }}" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <span class="font-weight-bold {% if student.attendance >= 75 %}text-success{% else %}text-danger{% endif %}">{{ student.attendance }}%</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge {% if student.marks >= 90 %}bg-success{% elif student.marks >= 40 %}bg-warning text-dark{% else %}bg-danger{% endif %} px-3 py-2">
+                            {{ student.marks }} / 100
+                        </span>
+                    </td>
+                    <td class="text-end pe-4">
+                        <div class="d-flex align-items-center justify-content-end gap-1">
+                            <a href="{{ url_for('student_profile', student_id=student.id) }}" class="btn btn-outline-primary btn-sm rounded-circle p-2" title="View Profile" style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
+                                <i class="fa-solid fa-eye small"></i>
+                            </a>
+                            <a href="{{ url_for('edit_student', student_id=student.id) }}" class="btn btn-outline-success btn-sm rounded-circle p-2" title="Edit Student" style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
+                                <i class="fa-solid fa-pen small"></i>
+                            </a>
+                            <form action="{{ url_for('delete_student', student_id=student.id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this student?');" style="display:inline;">
+                                <button type="submit" class="btn btn-outline-danger btn-sm rounded-circle p-2" title="Delete Student" style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
+                                    <i class="fa-solid fa-trash small"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center py-5">
+                        <i class="fa-solid fa-users-slash text-muted display-4 mb-3"></i>
+                        <p class="text-muted mb-0">No student records found in the directory.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Recent Activity Log Feed -->
+<div class="card card-premium shadow-sm border-0 mb-4">
+    <div class="card-header bg-white border-0 py-3">
+        <h3 class="h5 font-weight-bold text-dark mb-0"><i class="fa-solid fa-clock-rotate-left text-primary me-1"></i> Recent Activity Logs</h3>
+    </div>
+    <div class="card-body p-0 border-top">
+        <div class="list-group list-group-flush">
+            {% for log in recent_logs %}
+            <div class="list-group-item py-3 px-4 d-flex align-items-start gap-3 border-0 border-bottom">
+                <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center shadow-xs" style="width: 36px; height: 36px; min-width: 36px;">
+                    <i class="fa-solid fa-circle-dot small"></i>
+                </div>
+                <div>
+                    <p class="mb-1 text-dark"><strong>{{ log.username }}</strong> — {{ log.action }}</p>
+                    <small class="text-muted"><i class="fa-solid fa-calendar-alt me-1"></i> {{ log.timestamp.strftime('%d %b %Y, %I:%M %p') }}</small>
+                </div>
+            </div>
+            {% else %}
+            <div class="p-4 text-center text-muted">
+                No recent activity records.
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

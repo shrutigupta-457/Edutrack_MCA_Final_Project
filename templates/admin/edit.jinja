@@ -1,0 +1,62 @@
+{% extends "base.jinja" %}
+
+{% block title %}Edit Student - EduTrack ERP{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-9 col-lg-8">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h2 class="h3 mb-0 text-gray-800"><i class="fa-solid fa-pen-to-square text-primary me-2"></i> Edit Student Record</h2>
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary btn-sm">Cancel</a>
+        </div>
+
+        <div class="card card-premium shadow-sm border-0">
+            <div class="card-body p-4 p-md-5">
+                <form method="POST" action="{{ url_for('edit_student', student_id=student.id) }}">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label font-weight-bold" for="name">Full Name</label>
+                            <input type="text" id="name" name="name" class="form-control border-2" value="{{ student.name }}" required>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label font-weight-bold" for="contact_no">Contact Number</label>
+                            <input type="text" id="contact_no" name="contact_no" class="form-control border-2" value="{{ student.contact_no }}" required>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label font-weight-bold" for="department">Department</label>
+                            <input type="text" id="department" name="department" class="form-control border-2" value="{{ student.dept.name if student.dept else student.department }}" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label font-weight-bold" for="course">Course</label>
+                            <input type="text" id="course" name="course" class="form-control border-2" value="{{ student.course_ref.name if student.course_ref else student.course }}" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label font-weight-bold" for="year">Year / Semester</label>
+                            <input type="text" id="year" name="year" class="form-control border-2" value="{{ student.year }}" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label font-weight-bold" for="attendance">Attendance (%)</label>
+                            <input type="number" id="attendance" name="attendance" class="form-control border-2" min="0" max="100" value="{{ student.attendance }}">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label font-weight-bold" for="marks">Total Marks</label>
+                            <input type="number" id="marks" name="marks" class="form-control border-2" min="0" value="{{ student.marks }}">
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-light border px-4 py-2 rounded-pill font-weight-bold text-muted">Cancel</a>
+                        <button type="submit" class="btn btn-premium px-5 py-2 rounded-pill font-weight-bold">Update Record</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

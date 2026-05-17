@@ -1,0 +1,40 @@
+{% extends "base.jinja" %}
+
+{% block title %}Add Course - EduTrack ERP{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h2 class="h3 mb-0 text-gray-800"><i class="fa-solid fa-book text-primary me-2"></i> Add Course</h2>
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary btn-sm">Cancel</a>
+        </div>
+
+        <div class="card card-premium shadow-sm border-0">
+            <div class="card-body p-4 p-md-5">
+                <form method="POST" action="{{ url_for('add_course') }}">
+                    <div class="form-group mb-3">
+                        <label class="form-label font-weight-bold" for="name">Course Name</label>
+                        <input type="text" id="name" name="name" class="form-control border-2" required placeholder="e.g. Master of Computer Applications">
+                    </div>
+                    
+                    <div class="form-group mb-4">
+                        <label class="form-label font-weight-bold" for="department_id">Department</label>
+                        <select id="department_id" name="department_id" class="form-select border-2" required>
+                            <option value="" disabled selected>Select Department</option>
+                            {% for dept in departments %}
+                                <option value="{{ dept.id }}">{{ dept.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-light border px-4 py-2 rounded-pill font-weight-bold text-muted">Cancel</a>
+                        <button type="submit" class="btn btn-premium px-5 py-2 rounded-pill font-weight-bold">Save Course</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

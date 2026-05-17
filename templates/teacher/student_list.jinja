@@ -1,0 +1,106 @@
+{% extends "base.jinja" %}
+
+{% block title %}My Student Roster - EduTrack ERP{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+    <h2 class="h3 mb-0 text-gray-800"><i class="fa-solid fa-users text-primary me-2"></i> Student Roster</h2>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('mark_attendance') }}" class="btn btn-primary btn-sm"><i class="fa-solid fa-calendar-check me-1"></i> Mark Attendance</a>
+        <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-arrow-left me-1"></i> Dashboard</a>
+    </div>
+</div>
+
+<!-- Search Bar & Stats Card -->
+<div class="card card-premium shadow-sm border-0 mb-4">
+    <div class="card-body p-4">
+        <div class="row align-items-center g-3">
+            <div class="col-md-8">
+                <form method="GET" action="{{ url_for('teacher_students') }}" class="d-flex gap-2">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 border-2"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                        <input type="text" name="q" value="{{ query or '' }}" class="form-control border-start-0 border-2 ps-0" placeholder="Search students by name...">
+                    </div>
+                    <button type="submit" class="btn btn-secondary px-4">Search</button>
+                    {% if query %}
+                    <a href="{{ url_for('teacher_students') }}" class="btn btn-outline-secondary">Reset</a>
+                    {% endif %}
+                </form>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <span class="fs-5 text-muted">Total Enrolled: <strong class="text-primary">{{ students|length }} Students</strong></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Students Directory Table -->
+<div class="card card-premium shadow-sm border-0 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light py-3 border-bottom border-2">
+                <tr>
+                    <th class="ps-4">Student Name</th>
+                    <th>Department</th>
+                    <th>Course / Year</th>
+                    <th>Attendance</th>
+                    <th>Overall Marks</th>
+                    <th class="text-end pe-4">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr style="height: 70px;">
+                    <td class="ps-4">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center shadow-sm" style="width: 42px; height: 42px; font-weight: bold; font-size: 1.1rem;">
+                                {{ student.name[0].upper() }}
+                            </div>
+                            <div>
+                                <h5 class="h6 mb-0 font-weight-bold text-dark">{{ student.name }}</h5>
+                                <small class="text-muted">ID: EDU-{{ '%04d' % student.id }}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="badge bg-secondary-subtle text-secondary rounded-pill py-2 px-3">{{ student.dept.name if student.dept else 'N/A' }}</span></td>
+                    <td>
+                        <div class="font-weight-bold text-dark">{{ student.course_ref.name if student.course_ref else 'N/A' }}</div>
+                        <small class="text-muted">{{ student.year }}</small>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="progress flex-grow-1" style="height: 6px; min-width: 80px;">
+                                <div class="progress-bar {% if student.attendance >= 75 %}bg-success{% else %}bg-danger{% endif %}" role="progressbar" style="width: {{ student.attendance }}%" aria-valuenow="{{ student.attendance }}" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <span class="font-weight-bold {% if student.attendance >= 75 %}text-success{% else %}text-danger{% endif %}">{{ student.attendance }}%</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge {% if student.marks >= 90 %}bg-success{% elif student.marks >= 40 %}bg-warning text-dark{% else %}bg-danger{% endif %} px-3 py-2">
+                            {{ student.marks }} / 100
+                        </span>
+                    </td>
+                    <td class="text-end pe-4">
+                        <div class="d-flex align-items-center justify-content-end gap-2">
+                            <a href="{{ url_for('student_profile', student_id=student.id) }}" class="btn btn-outline-primary btn-sm px-3 rounded-pill" title="View Profile">
+                                <i class="fa-solid fa-eye me-1"></i> Profile
+                            </a>
+                            <a href="{{ url_for('enter_marks') }}?student_id={{ student.id }}" class="btn btn-outline-success btn-sm px-3 rounded-pill" title="Enter Marks">
+                                <i class="fa-solid fa-pen-to-square me-1"></i> Marks
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center py-5">
+                        <i class="fa-solid fa-users-slash text-muted display-4 mb-3"></i>
+                        <p class="text-muted mb-0">No students found matching your course roster.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

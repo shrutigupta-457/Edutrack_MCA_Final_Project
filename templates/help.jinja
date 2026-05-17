@@ -1,0 +1,64 @@
+{% extends "base.jinja" %}
+
+{% block title %}Help & FAQ - EduTrack ERP{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center text-center my-4">
+    <div class="col-lg-8">
+        <h2 class="h3 mb-2 text-gray-800"><i class="fa-solid fa-circle-question text-primary me-2"></i> Support Center</h2>
+        <p class="text-muted">Find quick answers to common questions about using the EduTrack ERP system.</p>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-9 col-lg-8">
+        <div class="card card-premium shadow-sm border-0 mb-4 p-4">
+            <h3 class="h5 font-weight-bold text-primary mb-4"><i class="fa-solid fa-clipboard-question me-1"></i> Frequently Asked Questions</h3>
+            
+            <div class="accordion accordion-flush" id="faqAccordion">
+                <!-- FAQ 1 -->
+                <div class="accordion-item border-bottom py-2">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button collapsed font-weight-bold text-dark bg-white shadow-none ps-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                            How do I see my academic marks?
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted ps-0 pt-1">
+                            Log in as a Student and your personalized dashboard will show your personal "Academic Progress" card at the top, along with a button to view your ID Card and results.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="accordion-item border-bottom py-2">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed font-weight-bold text-dark bg-white shadow-none ps-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            How can I update my profile details?
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted ps-0 pt-1">
+                            Click on your profile avatar dropdown on the top-right and select <strong>Profile</strong>. From there, you can easily change your registered email, biography, or change password.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ 3 -->
+                <div class="accordion-item py-2">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed font-weight-bold text-dark bg-white shadow-none ps-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            Who do I contact for data corrections?
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted ps-0 pt-1">
+                            Please use the <strong>Contact</strong> form in the top navigation bar to send a direct support query to the administrator for updating incorrect attendance or marks.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.jinja" %}
+
+{% block title %}My Profile - EduTrack ERP{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card card-premium shadow border-0 overflow-hidden">
+            <div class="card-header bg-primary text-white text-center py-4" style="background: var(--primary-gradient) !important;">
+                <div class="rounded-circle bg-white text-primary mx-auto d-flex align-items-center justify-content-center mb-3 shadow" style="width: 80px; height: 80px; font-size: 2.2rem; font-weight: 700;">
+                    {{ user.username[0].upper() }}
+                </div>
+                <h3 class="h4 mb-1 text-white">{{ user.username }}</h3>
+                <span class="badge bg-white text-primary text-uppercase px-3 py-2 shadow-xs">{{ user.role }} Account</span>
+                <p class="mb-0 mt-2 text-white-50 small">Member since: {{ user.created_at.strftime('%B %Y') }}</p>
+            </div>
+            
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('edit_profile') }}">
+                    <div class="form-group mb-3">
+                        <label class="form-label font-weight-bold">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-2 border-end-0"><i class="fa-solid fa-envelope text-muted"></i></span>
+                            <input type="email" name="email" class="form-control border-2 border-start-0 ps-0" value="{{ user.email }}" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-4">
+                        <label class="form-label font-weight-bold">Bio / Notes</label>
+                        <textarea name="bio" class="form-control border-2" rows="3" placeholder="Tell us about yourself...">{{ user.bio or '' }}</textarea>
+                    </div>
+                    
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <button type="submit" class="btn btn-premium w-100 py-2 rounded-pill font-weight-bold">Update Profile</button>
+                        </div>
+                        <div class="col-6">
+                            <a href="{{ url_for('change_password') }}" class="btn btn-outline-secondary w-100 py-2 rounded-pill font-weight-bold">Change Password</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

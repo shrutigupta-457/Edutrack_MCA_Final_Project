@@ -1,0 +1,54 @@
+{% extends "base.jinja" %}
+
+{% block title %}My Assigned Classes & Schedule - EduTrack ERP{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <h2 class="h3 mb-0 text-gray-800"><i class="fa-solid fa-clock text-primary me-2"></i> Assigned Classes Schedule</h2>
+    <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="fa-solid fa-arrow-left me-1"></i> Dashboard
+    </a>
+</div>
+
+{% if timetables %}
+<div class="row g-4">
+    {% for day in ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] %}
+        {% set day_classes = timetables | selectattr('day_of_week', 'equalto', day) | list %}
+        {% if day_classes %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-premium shadow-sm border-0 h-100">
+                    <div class="card-header bg-white border-0 py-3 d-flex align-items-center justify-content-between">
+                        <h4 class="h5 mb-0 text-primary font-weight-bold"><i class="fa-solid fa-calendar-day me-1"></i> {{ day }}</h4>
+                        <span class="badge bg-primary-subtle text-primary rounded-pill">{{ day_classes|length }} Classes</span>
+                    </div>
+                    <div class="card-body p-3">
+                        <div class="d-flex flex-column gap-3">
+                            {% for c in day_classes %}
+                                <div class="p-3 bg-light rounded-3 border-start border-primary border-4 shadow-xs">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h5 class="h6 mb-0 font-weight-bold text-dark">{{ c.subject.name }}</h5>
+                                        <span class="badge bg-secondary text-white small">{{ c.subject.code }}</span>
+                                    </div>
+                                    <p class="mb-1 text-muted small"><i class="fa-solid fa-graduation-cap me-1"></i> Course: <strong>{{ c.course.name }}</strong></p>
+                                    <p class="mb-0 text-primary small font-weight-bold">
+                                        <i class="fa-solid fa-clock me-1"></i> {{ c.start_time }} - {{ c.end_time }}
+                                    </p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    {% endfor %}
+</div>
+{% else %}
+<div class="card card-premium shadow-sm border-0 py-5 text-center">
+    <div class="card-body">
+        <i class="fa-solid fa-calendar-xmark text-muted display-3 mb-3"></i>
+        <h3 class="h4 text-gray-800">No Assigned Schedule</h3>
+        <p class="text-muted max-width-md mx-auto">There are no classes scheduled for you in the system timetable. Please check back later or contact the administrator.</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

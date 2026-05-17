@@ -1,0 +1,46 @@
+{% extends "base.jinja" %}
+
+{% block title %}Welcome to EduTrack ERP{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center text-center my-5">
+    <div class="col-lg-8">
+        <h1 class="display-4 font-weight-bold mb-3"><span class="navbar-brand-gradient">Next-Gen Education Management</span></h1>
+        <p class="lead text-muted">Select your portal to continue with EduTrack's premium academic experience.</p>
+    </div>
+</div>
+
+<div class="row justify-content-center g-4">
+    <!-- Admin/Staff Portal Card -->
+    <div class="col-md-5">
+        <div class="card card-premium shadow-sm border-0 h-100 p-4 border-top border-primary border-4 text-center">
+            <div class="card-body d-flex flex-column align-items-center">
+                <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center mb-4 shadow-sm" style="width: 80px; height: 80px; font-size: 2.5rem;">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <h3 class="h4 font-weight-bold text-dark mb-3">Staff & Admin Portal</h3>
+                <p class="text-muted mb-4">Manage students, update academic records, timetables, and monitor institutional logs & analytics.</p>
+                <a href="{{ url_for('login') }}" class="btn btn-premium btn-lg w-100 mt-auto rounded-pill py-2">Access Staff System</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Portal Card -->
+    <div class="col-md-5">
+        <div class="card card-premium shadow-sm border-0 h-100 p-4 border-top border-success border-4 text-center">
+            <div class="card-body d-flex flex-column align-items-center">
+                <div class="rounded-circle bg-success-subtle text-success d-flex align-items-center justify-content-center mb-4 shadow-sm" style="width: 80px; height: 80px; font-size: 2.5rem;">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <h3 class="h4 font-weight-bold text-dark mb-3">Student Hub</h3>
+                <p class="text-muted mb-4">View your registered subject grades, GPA calculations, track daily attendance, and look up classmate rosters.</p>
+                <a href="{{ url_for('student_login') }}" class="btn btn-success btn-lg w-100 mt-auto rounded-pill py-2">Enter Student Hub</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mt-5">
+    <p class="text-muted">New user or need a direct account? <a href="{{ url_for('register') }}" class="text-primary font-weight-bold">Create an account here</a></p>
+</div>
+{% endblock %}

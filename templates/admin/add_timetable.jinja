@@ -1,0 +1,78 @@
+{% extends "base.jinja" %}
+
+{% block title %}Add Timetable Entry - EduTrack ERP{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h2 class="h3 mb-0 text-gray-800"><i class="fa-solid fa-clock text-primary me-2"></i> Add Timetable Entry</h2>
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary btn-sm">Cancel</a>
+        </div>
+
+        <div class="card card-premium shadow-sm border-0">
+            <div class="card-body p-4 p-md-5">
+                <form method="POST" action="{{ url_for('add_timetable') }}">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label font-weight-bold" for="course_id">Course</label>
+                            <select id="course_id" name="course_id" class="form-select border-2" required>
+                                <option value="" disabled selected>Select Course</option>
+                                {% for course in courses %}
+                                    <option value="{{ course.id }}">{{ course.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label font-weight-bold" for="subject_id">Subject</label>
+                            <select id="subject_id" name="subject_id" class="form-select border-2" required>
+                                <option value="" disabled selected>Select Subject</option>
+                                {% for subject in subjects %}
+                                    <option value="{{ subject.id }}">{{ subject.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label font-weight-bold" for="teacher_id">Teacher</label>
+                            <select id="teacher_id" name="teacher_id" class="form-select border-2" required>
+                                <option value="" disabled selected>Select Teacher</option>
+                                {% for teacher in teachers %}
+                                    <option value="{{ teacher.id }}">{{ teacher.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label font-weight-bold" for="day_of_week">Day of Week</label>
+                            <select id="day_of_week" name="day_of_week" class="form-select border-2" required>
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                                <option value="Saturday">Saturday</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label font-weight-bold" for="start_time">Start Time</label>
+                            <input type="time" id="start_time" name="start_time" class="form-control border-2" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label font-weight-bold" for="end_time">End Time</label>
+                            <input type="time" id="end_time" name="end_time" class="form-control border-2" required>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-light border px-4 py-2 rounded-pill font-weight-bold text-muted">Cancel</a>
+                        <button type="submit" class="btn btn-premium px-5 py-2 rounded-pill font-weight-bold">Save Entry</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

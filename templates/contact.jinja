@@ -1,0 +1,38 @@
+{% extends "base.jinja" %}
+
+{% block title %}Contact Admin - EduTrack ERP{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-sm-10 col-md-8 col-lg-6">
+        <div class="card card-premium p-4 p-md-5 shadow border-0">
+            <div class="text-center mb-4">
+                <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center mx-auto mb-3 shadow-sm" style="width: 70px; height: 70px; font-size: 2.2rem;">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+                <h2 class="h3 font-weight-bold text-dark">Contact Admin</h2>
+                <p class="text-muted">Send an instant support query to the system administrator</p>
+            </div>
+            
+            <form method="POST" action="{{ url_for('contact_admin') }}">
+                <div class="form-group mb-3">
+                    <label class="form-label font-weight-bold">Select Subject</label>
+                    <select name="subject" class="form-select border-2" required>
+                        <option value="Data Correction">Data Correction (Attendance/Marks)</option>
+                        <option value="Technical Issue">Technical Issue (System Bug)</option>
+                        <option value="General Inquiry">General Inquiry</option>
+                        <option value="Other">Other Issues</option>
+                    </select>
+                </div>
+                
+                <div class="form-group mb-4">
+                    <label class="form-label font-weight-bold">Message Details</label>
+                    <textarea name="message" class="form-control border-2" rows="5" required placeholder="Describe your request in detail..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-premium btn-lg w-100 rounded-pill py-2 font-weight-bold">Send Message</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

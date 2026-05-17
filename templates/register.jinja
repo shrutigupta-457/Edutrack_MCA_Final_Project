@@ -1,0 +1,54 @@
+{% extends "base.jinja" %}
+
+{% block title %}Register - EduTrack ERP{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-sm-10 col-md-7 col-lg-5">
+        <div class="card card-premium p-4 p-md-5 shadow border-0">
+            <div class="text-center mb-4">
+                <i class="fa-solid fa-graduation-cap text-primary display-4 mb-2"></i>
+                <h2 class="h3 font-weight-bold text-dark">Create Account</h2>
+                <p class="text-muted">Register to get started with EduTrack</p>
+            </div>
+            
+            <form method="POST" action="{{ url_for('register') }}">
+                <div class="form-group mb-3">
+                    <label class="form-label font-weight-bold" for="username">Username</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-2 border-end-0"><i class="fa-solid fa-user text-muted"></i></span>
+                        <input type="text" id="username" name="username" class="form-control form-control-lg border-2 border-start-0 ps-0" required placeholder="yourusername">
+                    </div>
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label class="form-label font-weight-bold" for="email">Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-2 border-end-0"><i class="fa-solid fa-envelope text-muted"></i></span>
+                        <input type="email" id="email" name="email" class="form-control form-control-lg border-2 border-start-0 ps-0" required placeholder="you@example.com">
+                    </div>
+                </div>
+                
+                <div class="form-group mb-4">
+                    <label class="form-label font-weight-bold" for="password">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-2 border-end-0"><i class="fa-solid fa-lock text-muted"></i></span>
+                        <input type="password" id="password" name="password" class="form-control form-control-lg border-2 border-start-0 ps-0" required placeholder="Create a strong password">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-premium btn-lg w-100 rounded-pill py-2 font-weight-bold">Register</button>
+            </form>
+            
+            <div class="text-center mt-4">
+                <p class="text-muted mb-0">Already have an account? <a href="{{ url_for('login') }}" class="text-primary font-weight-bold">Log in here</a></p>
+            </div>
+            
+            <div class="alert alert-info border-0 rounded-3 mt-4 mb-0 py-2 px-3 small d-flex gap-2 align-items-center">
+                <i class="fa-solid fa-circle-info text-info fs-6"></i>
+                <span class="text-muted">The first registered account will automatically be granted the <strong>admin</strong> role.</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

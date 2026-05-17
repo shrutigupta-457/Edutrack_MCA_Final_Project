@@ -1,0 +1,101 @@
+{% extends "base.jinja" %}
+
+{% block title %}Teacher Dashboard - EduTrack ERP{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+    <div>
+        <h2 class="h3 mb-1 text-gray-800"><i class="fa-solid fa-chalkboard-user text-primary me-2"></i> Teacher Console</h2>
+        <p class="text-muted mb-0">Welcome back, <strong>{{ teacher.name if teacher else session['username'] }}</strong>! Manage classes, marks, and attendance.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('teacher_profile') }}" class="btn btn-premium btn-sm px-3 rounded-pill"><i class="fa-solid fa-id-card me-1"></i> Edit Profile</a>
+    </div>
+</div>
+
+<!-- Dynamic Stats Cards -->
+<div class="row g-4 mb-4">
+    <!-- Stat 1: Assigned Students -->
+    <div class="col-md-4">
+        <div class="card card-premium shadow-sm border-0 h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted text-uppercase small font-weight-bold d-block mb-1">My Students</span>
+                    <h3 class="h2 mb-0 font-weight-bold text-primary">{{ total_students }}</h3>
+                </div>
+                <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center" style="width: 52px; height: 52px; font-size: 1.4rem;">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+            </div>
+            <a href="{{ url_for('teacher_students') }}" class="small mt-3 text-primary font-weight-bold text-decoration-none">View Student Roster <i class="fa-solid fa-arrow-right small ms-1"></i></a>
+        </div>
+    </div>
+    
+    <!-- Stat 2: Specialty Subject -->
+    <div class="col-md-4">
+        <div class="card card-premium shadow-sm border-0 h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted text-uppercase small font-weight-bold d-block mb-1">Expertise Specialty</span>
+                    <h4 class="h5 mb-0 font-weight-bold text-success">{{ teacher.subject if teacher else 'N/A' }}</h4>
+                </div>
+                <div class="rounded-circle bg-success-subtle text-success d-flex align-items-center justify-content-center" style="width: 52px; height: 52px; font-size: 1.4rem;">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+            </div>
+            <a href="{{ url_for('teacher_classes') }}" class="small mt-3 text-success font-weight-bold text-decoration-none">View My Schedule <i class="fa-solid fa-arrow-right small ms-1"></i></a>
+        </div>
+    </div>
+
+    <!-- Stat 3: Department -->
+    <div class="col-md-4">
+        <div class="card card-premium shadow-sm border-0 h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted text-uppercase small font-weight-bold d-block mb-1">Department</span>
+                    <h4 class="h5 mb-0 font-weight-bold text-warning text-truncate" style="max-width: 180px;">{{ teacher.dept.name if (teacher and teacher.dept) else 'General Faculty' }}</h4>
+                </div>
+                <div class="rounded-circle bg-warning-subtle text-warning d-flex align-items-center justify-content-center" style="width: 52px; height: 52px; font-size: 1.4rem;">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+            </div>
+            <div class="small mt-3 text-muted">Academic Module active</div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Action Shortcuts -->
+<div class="card card-premium shadow-sm border-0 mb-4 overflow-hidden">
+    <div class="card-header bg-white border-0 py-3">
+        <h3 class="h5 font-weight-bold text-dark mb-0"><i class="fa-solid fa-bolt text-warning me-1"></i> Academic Operations</h3>
+    </div>
+    <div class="card-body p-4 bg-light-subtle border-top">
+        <div class="row g-3">
+            <div class="col-6 col-sm-4 col-md-3">
+                <a href="{{ url_for('mark_attendance') }}" class="btn btn-outline-primary w-100 py-3 rounded-3 d-flex flex-column align-items-center gap-2 shadow-xs">
+                    <i class="fa-solid fa-calendar-check fs-4"></i>
+                    <span class="font-weight-bold small">Mark Attendance</span>
+                </a>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3">
+                <a href="{{ url_for('attendance_report') }}" class="btn btn-outline-success w-100 py-3 rounded-3 d-flex flex-column align-items-center gap-2 shadow-xs">
+                    <i class="fa-solid fa-chart-line fs-4"></i>
+                    <span class="font-weight-bold small">Attendance Log</span>
+                </a>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3">
+                <a href="{{ url_for('enter_marks') }}" class="btn btn-outline-warning w-100 py-3 rounded-3 d-flex flex-column align-items-center gap-2 shadow-xs">
+                    <i class="fa-solid fa-pen-to-square fs-4"></i>
+                    <span class="font-weight-bold small">Enter Marks</span>
+                </a>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3">
+                <a href="{{ url_for('teacher_classes') }}" class="btn btn-outline-info w-100 py-3 rounded-3 d-flex flex-column align-items-center gap-2 shadow-xs">
+                    <i class="fa-solid fa-clock fs-4"></i>
+                    <span class="font-weight-bold small">My Schedule</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.jinja" %}
+
+{% block title %}Student Login - EduTrack ERP{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-sm-10 col-md-7 col-lg-5">
+        <div class="card card-premium p-4 p-md-5 shadow border-0 border-top border-success border-4">
+            <div class="text-center mb-4">
+                <div class="rounded-circle bg-success-subtle text-success d-flex align-items-center justify-content-center mx-auto mb-3 shadow-sm" style="width: 70px; height: 70px; font-size: 2.2rem;">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <h2 class="h3 font-weight-bold text-success">Student Portal</h2>
+                <p class="text-muted">Access your grades, GPA, & timetable</p>
+            </div>
+            
+            <form method="POST" action="{{ url_for('student_login') }}">
+                <div class="form-group mb-3">
+                    <label class="form-label font-weight-bold" for="username">Student Username</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-2 border-end-0"><i class="fa-solid fa-user text-muted"></i></span>
+                        <input type="text" id="username" name="username" class="form-control form-control-lg border-2 border-start-0 ps-0" required placeholder="yourusername">
+                    </div>
+                </div>
+                
+                <div class="form-group mb-4">
+                    <label class="form-label font-weight-bold" for="password">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-2 border-end-0"><i class="fa-solid fa-lock text-muted"></i></span>
+                        <input type="password" id="password" name="password" class="form-control form-control-lg border-2 border-start-0 ps-0" required placeholder="••••••••">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill py-2 font-weight-bold">Log In to Student Hub</button>
+            </form>
+            
+            <div class="text-center mt-4">
+                <p class="text-muted mb-0">Need to register? <a href="{{ url_for('register') }}" class="text-success font-weight-bold">Create an account here</a></p>
+                <p class="mt-2 mb-0"><a href="{{ url_for('login') }}" class="text-primary font-weight-bold small"><i class="fa-solid fa-user-shield me-1"></i> Log in as Staff/Admin</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
