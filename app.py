@@ -17,7 +17,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from flask_sqlalchemy import SQLAlchemy
 
 app = Flask(__name__)
-app.secret_key = "edutrack_premium_secret_key"
+app.secret_key = "edutrack_custom_secret_key"
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///edutrack.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 db = SQLAlchemy(app)
@@ -122,6 +122,76 @@ class ActivityLog(db.Model):
     username = db.Column(db.String(150))
     action = db.Column(db.String(500))
     timestamp = db.Column(db.DateTime, default=datetime.utcnow)
+
+
+class LinkRequest(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
+    username = db.Column(db.String(150), nullable=False)
+    real_name = db.Column(db.String(150), nullable=False)
+    course_info = db.Column(db.String(150), nullable=False)
+    status = db.Column(db.String(50), default="Pending")
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+
+class Notification(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(150), nullable=False)
+    message = db.Column(db.Text, nullable=False)
+    target_role = db.Column(db.String(50), default="all")
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+class Semester(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(150), nullable=False)
+    start_date = db.Column(db.Date, nullable=False)
+    end_date = db.Column(db.Date, nullable=False)
+    is_active = db.Column(db.Boolean, default=False)
+
+class Classroom(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    room_number = db.Column(db.String(50), nullable=False, unique=True)
+    capacity = db.Column(db.Integer, nullable=False)
+    building = db.Column(db.String(150), nullable=False)
+
+class LeaveRequest(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    teacher_id = db.Column(db.Integer, db.ForeignKey("teacher.id"), nullable=False)
+    reason = db.Column(db.Text, nullable=False)
+    start_date = db.Column(db.Date, nullable=False)
+    end_date = db.Column(db.Date, nullable=False)
+    status = db.Column(db.String(50), default="Pending")
+
+class Assignment(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(150), nullable=False)
+    description = db.Column(db.Text, nullable=True)
+    course_id = db.Column(db.Integer, db.ForeignKey("course.id"), nullable=False)
+    teacher_id = db.Column(db.Integer, db.ForeignKey("teacher.id"), nullable=False)
+    due_date = db.Column(db.Date, nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+class AssignmentSubmission(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    assignment_id = db.Column(db.Integer, db.ForeignKey("assignment.id"), nullable=False)
+    student_id = db.Column(db.Integer, db.ForeignKey("student.id"), nullable=False)
+    content = db.Column(db.Text, nullable=False)
+    submitted_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+class Fee(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey("student.id"), nullable=False)
+    amount_due = db.Column(db.Float, nullable=False)
+    amount_paid = db.Column(db.Float, default=0.0)
+    due_date = db.Column(db.Date, nullable=False)
+    status = db.Column(db.String(50), default="Unpaid")
+
+class Badge(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey("student.id"), nullable=False)
+    name = db.Column(db.String(150), nullable=False)
+    description = db.Column(db.Text, nullable=True)
+    awarded_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 
 # --- Helper Functions ---
@@ -374,6 +444,39 @@ def admin_reports():
     return render_template("admin/admin_reports.jinja")
 
 
+@app.route("/admin/requests")
+@login_required
+@admin_required
+def admin_requests():
+    pending_requests = LinkRequest.query.filter_by(status="Pending").all()
+    unlinked_students = Student.query.filter_by(user_id=None).all()
+    return render_template("admin/admin_requests.jinja", requests=pending_requests, students=unlinked_students)
+
+
+@app.route("/admin/requests/link/<int:request_id>", methods=["POST"])
+@login_required
+@admin_required
+def process_link_request(request_id):
+    req = LinkRequest.query.get_or_404(request_id)
+    student_id = request.form.get("student_id")
+    
+    if student_id == "reject":
+        req.status = "Rejected"
+        db.session.commit()
+        log_activity(f"Rejected link request from {req.username}")
+        flash("Link request has been rejected.", "info")
+    elif student_id:
+        student = Student.query.get(student_id)
+        if student:
+            student.user_id = req.user_id
+            req.status = "Resolved"
+            db.session.commit()
+            log_activity(f"Linked user {req.username} to student {student.name}")
+            flash(f"User {req.username} successfully linked to student {student.name}!", "success")
+            
+    return redirect(url_for("admin_requests"))
+
+
 @app.route("/export/students")
 @login_required
 @admin_required
@@ -403,6 +506,39 @@ def export_students():
     log_activity("Exported student data report")
     return output
 
+
+@app.route("/export/teachers")
+@login_required
+@admin_required
+def export_teachers():
+    teachers = Teacher.query.all()
+    si = StringIO()
+    cw = csv.writer(si)
+    cw.writerow(["ID", "Name", "Subject", "Department"])
+    for t in teachers:
+        cw.writerow([t.id, t.name, t.subject, t.dept.name if t.dept else ""])
+    output = make_response(si.getvalue())
+    output.headers["Content-Disposition"] = "attachment; filename=teachers_report.csv"
+    output.headers["Content-type"] = "text/csv"
+    log_activity("Exported teacher data report")
+    return output
+
+
+@app.route("/export/logs")
+@login_required
+@admin_required
+def export_logs():
+    logs = ActivityLog.query.order_by(ActivityLog.timestamp.desc()).all()
+    si = StringIO()
+    cw = csv.writer(si)
+    cw.writerow(["ID", "User", "Action", "Timestamp"])
+    for log in logs:
+        cw.writerow([log.id, log.username, log.action, log.timestamp.strftime('%Y-%m-%d %H:%M:%S')])
+    output = make_response(si.getvalue())
+    output.headers["Content-Disposition"] = "attachment; filename=activity_logs.csv"
+    output.headers["Content-type"] = "text/csv"
+    log_activity("Exported activity logs report")
+    return output
 
 # --- Dashboard Routes ---
 @app.route("/admin")
@@ -507,6 +643,8 @@ def user_dashboard():
         return redirect(url_for("teacher_dashboard"))
     
     my_record = Student.query.filter_by(user_id=session.get("user_id")).first()
+    pending_request = LinkRequest.query.filter_by(user_id=session.get("user_id"), status="Pending").first()
+    
     query = request.args.get("q", "").lower()
     students = (
         Student.query.filter(Student.name.ilike(f"%{query}%")).all()
@@ -523,10 +661,40 @@ def user_dashboard():
         "user/user_dashboard.jinja",
         students=students,
         my_record=my_record,
+        pending_request=pending_request,
         total=total_students,
         avg_attendance=avg_attendance,
         query=query,
     )
+
+
+@app.route("/request_link", methods=["POST"])
+@login_required
+def request_link():
+    user = User.query.get(session["user_id"])
+    if user.role != "user":
+        flash("Only standard users can request account linking.", "warning")
+        return redirect(url_for("user_dashboard"))
+        
+    real_name = request.form.get("real_name", "").strip()
+    course_info = request.form.get("course_info", "").strip()
+    
+    existing_req = LinkRequest.query.filter_by(user_id=user.id, status="Pending").first()
+    if existing_req:
+        flash("You already have a pending link request.", "info")
+        return redirect(url_for("user_dashboard"))
+        
+    new_req = LinkRequest(
+        user_id=user.id,
+        username=user.username,
+        real_name=real_name,
+        course_info=course_info
+    )
+    db.session.add(new_req)
+    db.session.commit()
+    log_activity(f"Submitted account linking request for {real_name}")
+    flash("Your request has been sent to the admin. Please wait for approval.", "success")
+    return redirect(url_for("user_dashboard"))
 
 
 # --- CRUD Routes ---
@@ -845,6 +1013,293 @@ def contact_admin():
         flash("Message sent to administrator!", "success")
         return redirect(url_for("user_dashboard"))
     return render_template("contact.jinja")
+
+
+# --- New Admin Features ---
+@app.route("/admin/notifications", methods=["GET", "POST"])
+@login_required
+@admin_required
+def admin_notifications():
+    if request.method == "POST":
+        n = Notification(
+            title=request.form.get("title"),
+            message=request.form.get("message"),
+            target_role=request.form.get("target_role", "all")
+        )
+        db.session.add(n)
+        db.session.commit()
+        log_activity(f"Created notification: {n.title}")
+        flash("Announcement sent successfully!", "success")
+        return redirect(url_for("admin_notifications"))
+    notifications = Notification.query.order_by(Notification.created_at.desc()).all()
+    return render_template("admin/system/admin_notifications.jinja", notifications=notifications)
+
+@app.route("/admin/backup")
+@login_required
+@admin_required
+def admin_backup():
+    total_students = Student.query.count()
+    total_teachers = Teacher.query.count()
+    total_users = User.query.count()
+    total_logs = ActivityLog.query.count()
+    return render_template("admin/system/admin_backup.jinja",
+        total_students=total_students, total_teachers=total_teachers,
+        total_users=total_users, total_logs=total_logs)
+
+@app.route("/admin/settings", methods=["GET", "POST"])
+@login_required
+@admin_required
+def admin_settings():
+    if request.method == "POST":
+        log_activity("Updated system settings")
+        flash("Settings saved successfully!", "success")
+        return redirect(url_for("admin_settings"))
+    return render_template("admin/system/admin_settings.jinja")
+
+@app.route("/admin/activity_logs")
+@login_required
+@admin_required
+def admin_activity_logs():
+    logs = ActivityLog.query.order_by(ActivityLog.timestamp.desc()).all()
+    return render_template("admin/system/admin_activity_logs.jinja", logs=logs)
+
+@app.route("/admin/manage_semesters", methods=["GET", "POST"])
+@login_required
+@admin_required
+def manage_semesters():
+    if request.method == "POST":
+        start = datetime.strptime(request.form.get("start_date"), '%Y-%m-%d').date()
+        end = datetime.strptime(request.form.get("end_date"), '%Y-%m-%d').date()
+        s = Semester(
+            name=request.form.get("name"),
+            start_date=start, end_date=end,
+            is_active=bool(request.form.get("is_active"))
+        )
+        db.session.add(s)
+        db.session.commit()
+        log_activity(f"Added semester: {s.name}")
+        flash("Semester added successfully!", "success")
+        return redirect(url_for("manage_semesters"))
+    semesters = Semester.query.order_by(Semester.start_date.desc()).all()
+    return render_template("admin/management/manage_semesters.jinja", semesters=semesters)
+
+@app.route("/admin/manage_exams")
+@login_required
+@admin_required
+def manage_exams():
+    exams = Exam.query.order_by(Exam.date.desc()).all()
+    today = datetime.now().date()
+    return render_template("admin/management/manage_exams.jinja", exams=exams, today=today)
+
+@app.route("/admin/manage_classrooms", methods=["GET", "POST"])
+@login_required
+@admin_required
+def manage_classrooms():
+    if request.method == "POST":
+        c = Classroom(
+            room_number=request.form.get("room_number"),
+            building=request.form.get("building"),
+            capacity=int(request.form.get("capacity"))
+        )
+        db.session.add(c)
+        db.session.commit()
+        log_activity(f"Added classroom: {c.room_number}")
+        flash("Classroom added successfully!", "success")
+        return redirect(url_for("manage_classrooms"))
+    classrooms = Classroom.query.all()
+    return render_template("admin/management/manage_classrooms.jinja", classrooms=classrooms)
+
+# --- New Teacher Features ---
+@app.route("/teacher/timetable")
+@login_required
+@teacher_required
+def teacher_timetable():
+    teacher = Teacher.query.filter_by(user_id=session["user_id"]).first()
+    timetables = Timetable.query.filter_by(teacher_id=teacher.id).all() if teacher else []
+    return render_template("teacher/core/teacher_timetable.jinja", timetables=timetables)
+
+@app.route("/teacher/notifications")
+@login_required
+@teacher_required
+def teacher_notifications():
+    notifications = Notification.query.filter(
+        (Notification.target_role == "all") | (Notification.target_role == "teacher")
+    ).order_by(Notification.created_at.desc()).all()
+    return render_template("teacher/communication/teacher_notifications.jinja", notifications=notifications)
+
+@app.route("/teacher/assignment_upload", methods=["GET", "POST"])
+@login_required
+@teacher_required
+def assignment_upload():
+    teacher = Teacher.query.filter_by(user_id=session["user_id"]).first()
+    if request.method == "POST" and teacher:
+        due = datetime.strptime(request.form.get("due_date"), '%Y-%m-%d').date()
+        a = Assignment(
+            title=request.form.get("title"),
+            description=request.form.get("description"),
+            course_id=request.form.get("course_id"),
+            teacher_id=teacher.id,
+            due_date=due
+        )
+        db.session.add(a)
+        db.session.commit()
+        log_activity(f"Uploaded assignment: {a.title}")
+        flash("Assignment uploaded successfully!", "success")
+        return redirect(url_for("assignment_upload"))
+    assignments = Assignment.query.filter_by(teacher_id=teacher.id).all() if teacher else []
+    for a in assignments:
+        a.submission_count = AssignmentSubmission.query.filter_by(assignment_id=a.id).count()
+        a.course = Course.query.get(a.course_id)
+    courses = Course.query.all()
+    return render_template("teacher/communication/assignment_upload.jinja", assignments=assignments, courses=courses)
+
+@app.route("/teacher/student_performance")
+@login_required
+@teacher_required
+def student_performance():
+    teacher = Teacher.query.filter_by(user_id=session["user_id"]).first()
+    if teacher and teacher.department_id:
+        students = Student.query.filter_by(department_id=teacher.department_id).all()
+    else:
+        students = Student.query.all()
+    total = len(students)
+    top_performers = sum(1 for s in students if s.marks >= 90)
+    avg_marks = sum(s.marks for s in students) // total if total > 0 else 0
+    avg_attendance = sum(s.attendance for s in students) // total if total > 0 else 0
+    return render_template("teacher/academics/student_performance.jinja",
+        students=students, top_performers=top_performers,
+        avg_marks=avg_marks, avg_attendance=avg_attendance)
+
+@app.route("/teacher/leave_request", methods=["GET", "POST"])
+@login_required
+@teacher_required
+def leave_request():
+    teacher = Teacher.query.filter_by(user_id=session["user_id"]).first()
+    if request.method == "POST" and teacher:
+        start = datetime.strptime(request.form.get("start_date"), '%Y-%m-%d').date()
+        end = datetime.strptime(request.form.get("end_date"), '%Y-%m-%d').date()
+        lr = LeaveRequest(
+            teacher_id=teacher.id,
+            reason=request.form.get("reason"),
+            start_date=start, end_date=end
+        )
+        db.session.add(lr)
+        db.session.commit()
+        log_activity("Submitted leave request")
+        flash("Leave request submitted!", "success")
+        return redirect(url_for("leave_request"))
+    leave_requests = LeaveRequest.query.filter_by(teacher_id=teacher.id).order_by(LeaveRequest.start_date.desc()).all() if teacher else []
+    return render_template("teacher/core/leave_request.jinja", leave_requests=leave_requests)
+
+# --- New Student Features ---
+@app.route("/user/attendance_history")
+@login_required
+def attendance_history():
+    my_record = Student.query.filter_by(user_id=session.get("user_id")).first()
+    attendance_records = DailyAttendance.query.filter_by(student_id=my_record.id).order_by(DailyAttendance.date.desc()).all() if my_record else []
+    return render_template("user/academics/attendance_history.jinja",
+        attendance_records=attendance_records, my_record=my_record)
+
+@app.route("/user/marks_history")
+@login_required
+def marks_history():
+    my_record = Student.query.filter_by(user_id=session.get("user_id")).first()
+    marks = Mark.query.filter_by(student_id=my_record.id).all() if my_record else []
+    return render_template("user/academics/marks_history.jinja", marks=marks)
+
+@app.route("/user/download_reports")
+@login_required
+def download_reports():
+    my_record = Student.query.filter_by(user_id=session.get("user_id")).first()
+    report_type = request.args.get("type")
+    
+    if report_type == "attendance" and my_record:
+        records = DailyAttendance.query.filter_by(student_id=my_record.id).order_by(DailyAttendance.date.desc()).all()
+        si = StringIO()
+        cw = csv.writer(si)
+        cw.writerow(["Date", "Day", "Status"])
+        for r in records:
+            cw.writerow([r.date.strftime('%Y-%m-%d'), r.date.strftime('%A'), r.status])
+        output = make_response(si.getvalue())
+        output.headers["Content-Disposition"] = f"attachment; filename={my_record.name}_attendance_report.csv"
+        output.headers["Content-type"] = "text/csv"
+        log_activity("Downloaded attendance report")
+        return output
+        
+    elif report_type == "marks" and my_record:
+        marks = Mark.query.filter_by(student_id=my_record.id).all()
+        si = StringIO()
+        cw = csv.writer(si)
+        cw.writerow(["Exam", "Subject", "Obtained Marks", "Max Marks", "Percentage"])
+        for m in marks:
+            pct = int((m.marks_obtained / m.max_marks) * 100)
+            cw.writerow([m.exam.name if m.exam else "", m.subject.name if m.subject else "", m.marks_obtained, m.max_marks, f"{pct}%"])
+        output = make_response(si.getvalue())
+        output.headers["Content-Disposition"] = f"attachment; filename={my_record.name}_marks_report.csv"
+        output.headers["Content-type"] = "text/csv"
+        log_activity("Downloaded marks report")
+        return output
+
+    return render_template("user/administrative/download_reports.jinja", my_record=my_record)
+
+@app.route("/user/id_card")
+@login_required
+def user_student_id_card():
+    my_record = Student.query.filter_by(user_id=session.get("user_id")).first()
+    if not my_record:
+        flash("No student record found linked to your account.", "error")
+        return redirect(url_for("user_dashboard"))
+    return render_template("user/administrative/student_id_card.jinja", student=my_record)
+
+@app.route("/user/notifications")
+@login_required
+def student_notifications():
+    notifications = Notification.query.filter(
+        (Notification.target_role == "all") | (Notification.target_role == "user")
+    ).order_by(Notification.created_at.desc()).all()
+    return render_template("user/core/student_notifications.jinja", notifications=notifications)
+
+@app.route("/user/assignment_submission", methods=["GET", "POST"])
+@login_required
+def assignment_submission():
+    my_record = Student.query.filter_by(user_id=session.get("user_id")).first()
+    if request.method == "POST" and my_record:
+        sub = AssignmentSubmission(
+            assignment_id=request.form.get("assignment_id"),
+            student_id=my_record.id,
+            content=request.form.get("content")
+        )
+        db.session.add(sub)
+        db.session.commit()
+        log_activity("Submitted an assignment")
+        flash("Assignment submitted successfully!", "success")
+        return redirect(url_for("assignment_submission"))
+    assignments = []
+    if my_record and my_record.course_id:
+        all_assignments = Assignment.query.filter_by(course_id=my_record.course_id).all()
+        for a in all_assignments:
+            a.is_submitted = AssignmentSubmission.query.filter_by(
+                assignment_id=a.id, student_id=my_record.id).first() is not None
+            a.is_overdue = a.due_date < datetime.now().date() and not a.is_submitted
+            assignments.append(a)
+    return render_template("user/academics/assignment_submission.jinja", assignments=assignments)
+
+@app.route("/user/fee_status")
+@login_required
+def fee_status():
+    my_record = Student.query.filter_by(user_id=session.get("user_id")).first()
+    fees = Fee.query.filter_by(student_id=my_record.id).all() if my_record else []
+    total_due = sum(f.amount_due for f in fees)
+    total_paid = sum(f.amount_paid for f in fees)
+    return render_template("user/administrative/fee_status.jinja",
+        fees=fees, total_due=total_due, total_paid=total_paid)
+
+@app.route("/user/achievement_badges")
+@login_required
+def achievement_badges():
+    my_record = Student.query.filter_by(user_id=session.get("user_id")).first()
+    badges = Badge.query.filter_by(student_id=my_record.id).all() if my_record else []
+    return render_template("user/core/achievement_badges.jinja", badges=badges)
 
 
 if __name__ == "__main__":

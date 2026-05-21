@@ -1,4 +1,4 @@
-from app import app, db, User, Student, ActivityLog, Department, Course, Teacher, Subject, Exam, Timetable
+from app import app, db, User, Student, ActivityLog, Department, Course, Teacher, Subject, Exam, Timetable, LinkRequest, Notification, Semester, Classroom, LeaveRequest, Assignment, AssignmentSubmission, Fee, Badge
 from werkzeug.security import generate_password_hash
 
 def init_db():

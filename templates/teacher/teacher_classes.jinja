@@ -16,7 +16,7 @@
         {% set day_classes = timetables | selectattr('day_of_week', 'equalto', day) | list %}
         {% if day_classes %}
             <div class="col-md-6 col-lg-4">
-                <div class="card card-premium shadow-sm border-0 h-100">
+                <div class="card card-custom shadow-sm border-0 h-100">
                     <div class="card-header bg-white border-0 py-3 d-flex align-items-center justify-content-between">
                         <h4 class="h5 mb-0 text-primary font-weight-bold"><i class="fa-solid fa-calendar-day me-1"></i> {{ day }}</h4>
                         <span class="badge bg-primary-subtle text-primary rounded-pill">{{ day_classes|length }} Classes</span>
@@ -43,7 +43,7 @@
     {% endfor %}
 </div>
 {% else %}
-<div class="card card-premium shadow-sm border-0 py-5 text-center">
+<div class="card card-custom shadow-sm border-0 py-5 text-center">
     <div class="card-body">
         <i class="fa-solid fa-calendar-xmark text-muted display-3 mb-3"></i>
         <h3 class="h4 text-gray-800">No Assigned Schedule</h3>

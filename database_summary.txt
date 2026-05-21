@@ -2,5 +2,6 @@
 ID: 1 | Username: admin | Email: admin@edutrack.com | Role: admin
 ID: 2 | Username: Mr. Sharma | Email: sharma@edutrack.com | Role: teacher
 ID: 3 | Username: Shruti | Email: shruti@student.com | Role: user
+ID: 4 | Username: Swati | Email: swati@gmail.com | Role: user
 
 === STUDENT RECORDS ===

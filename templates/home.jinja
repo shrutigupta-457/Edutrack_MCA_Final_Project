@@ -3,44 +3,226 @@
 {% block title %}Welcome to EduTrack ERP{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center text-center my-5">
-    <div class="col-lg-8">
-        <h1 class="display-4 font-weight-bold mb-3"><span class="navbar-brand-gradient">Next-Gen Education Management</span></h1>
-        <p class="lead text-muted">Select your portal to continue with EduTrack's premium academic experience.</p>
-    </div>
-</div>
+<style>
+    /* Advanced Interactive Home Styles */
+    .hero-container {
+        position: relative;
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.05) 0%, rgba(16, 185, 129, 0.05) 100%);
+        border-radius: 24px;
+        padding: 4rem 2rem;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03);
+    }
+    
+    .hero-container::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(79, 70, 229, 0.08) 0%, transparent 60%);
+        animation: floatBg 20s infinite linear;
+        z-index: 0;
+        pointer-events: none;
+    }
 
-<div class="row justify-content-center g-4">
-    <!-- Admin/Staff Portal Card -->
-    <div class="col-md-5">
-        <div class="card card-premium shadow-sm border-0 h-100 p-4 border-top border-primary border-4 text-center">
-            <div class="card-body d-flex flex-column align-items-center">
-                <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center mb-4 shadow-sm" style="width: 80px; height: 80px; font-size: 2.5rem;">
-                    <i class="fa-solid fa-user-shield"></i>
+    @keyframes floatBg {
+        0% { transform: rotate(0deg) translate(0, 0); }
+        50% { transform: rotate(180deg) translate(50px, -50px); }
+        100% { transform: rotate(360deg) translate(0, 0); }
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .brand-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -1px;
+        background: linear-gradient(135deg, #4f46e5 0%, #10b981 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1.5rem;
+    }
+
+    .lead-text {
+        font-size: 1.25rem;
+        color: #4b5563;
+        max-width: 700px;
+        margin: 0 auto 2.5rem auto;
+    }
+
+    .portal-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 20px;
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+    }
+
+    .portal-card::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        transition: all 0.3s ease;
+    }
+
+    .portal-admin::after {
+        background: linear-gradient(90deg, #4f46e5, #6366f1);
+    }
+
+    .portal-student::after {
+        background: linear-gradient(90deg, #10b981, #34d399);
+    }
+
+    .portal-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 22px 35px rgba(0, 0, 0, 0.08);
+        border-color: rgba(79, 70, 229, 0.2);
+    }
+
+    .portal-student:hover {
+        border-color: rgba(16, 185, 129, 0.2);
+    }
+
+    .icon-wrapper {
+        width: 80px;
+        height: 80px;
+        font-size: 2.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+    }
+
+    .portal-card:hover .icon-wrapper {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    .btn-portal {
+        border-radius: 12px;
+        font-weight: 600;
+        padding: 0.75rem 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .btn-portal-admin {
+        background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+        color: white;
+        border: none;
+    }
+
+    .btn-portal-admin:hover {
+        background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+        color: white;
+    }
+
+    .btn-portal-student {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        border: none;
+    }
+
+    .btn-portal-student:hover {
+        background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        color: white;
+    }
+
+    .stat-pill {
+        background: white;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        border-radius: 16px;
+        padding: 1rem 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+</style>
+
+<div class="hero-container text-center my-4">
+    <div class="hero-content">
+        <!-- Floating badge -->
+        <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill mb-3 fw-bold small uppercase tracking-wider shadow-sm">
+            🏫 ACADEMIC PORTAL & STUDENT INFORMATION SYSTEM
+        </span>
+        
+        <h1 class="brand-title">EduTrack ERP</h1>
+        <p class="lead-text">Welcome to the official internal student and faculty portal. This platform connects students, teachers, and academic coordinators for daily attendance marking, continuous evaluations, subject rosters, and timetable tracking.</p>
+        
+        <div class="row justify-content-center g-4 mt-2">
+            <!-- Admin/Staff Portal Card -->
+            <div class="col-md-5 col-lg-4 text-start">
+                <div onclick="location.href='{{ url_for('login') }}'" class="card portal-card portal-admin h-100 p-4">
+                    <div class="card-body d-flex flex-column align-items-start">
+                        <div class="icon-wrapper bg-primary-subtle text-primary">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <h3 class="h4 fw-bold text-dark mb-2">Faculty & Staff Portal</h3>
+                        <p class="text-muted small mb-4">Click here to log into your instructor or administrator account. Use this portal to record daily student attendance, enter internal marks, upload course syllabus files, and manage timetables.</p>
+                        <a href="{{ url_for('login') }}" class="btn btn-portal btn-portal-admin w-100 mt-auto text-center">
+                            Staff Sign In <i class="fas fa-arrow-right ms-2 small"></i>
+                        </a>
+                    </div>
                 </div>
-                <h3 class="h4 font-weight-bold text-dark mb-3">Staff & Admin Portal</h3>
-                <p class="text-muted mb-4">Manage students, update academic records, timetables, and monitor institutional logs & analytics.</p>
-                <a href="{{ url_for('login') }}" class="btn btn-premium btn-lg w-100 mt-auto rounded-pill py-2">Access Staff System</a>
+            </div>
+
+            <!-- Student Portal Card -->
+            <div class="col-md-5 col-lg-4 text-start">
+                <div onclick="location.href='{{ url_for('student_login') }}'" class="card portal-card portal-student h-100 p-4">
+                    <div class="card-body d-flex flex-column align-items-start">
+                        <div class="icon-wrapper bg-success-subtle text-success">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <h3 class="h4 fw-bold text-dark mb-2">Student Portal</h3>
+                        <p class="text-muted small mb-4">Log into your student account to check subject-wise attendance logs, view continuous evaluation marks, download class assignments, and generate your printable student identity card.</p>
+                        <a href="{{ url_for('student_login') }}" class="btn btn-portal btn-portal-student w-100 mt-auto text-center">
+                            Student Sign In <i class="fas fa-arrow-right ms-2 small"></i>
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- Student Portal Card -->
-    <div class="col-md-5">
-        <div class="card card-premium shadow-sm border-0 h-100 p-4 border-top border-success border-4 text-center">
-            <div class="card-body d-flex flex-column align-items-center">
-                <div class="rounded-circle bg-success-subtle text-success d-flex align-items-center justify-content-center mb-4 shadow-sm" style="width: 80px; height: 80px; font-size: 2.5rem;">
-                    <i class="fa-solid fa-user-graduate"></i>
+        <!-- Live Institution Features Pill Summary -->
+        <div class="row justify-content-center mt-5 g-3">
+            <div class="col-6 col-sm-3 col-lg-2">
+                <div class="stat-pill">
+                    <h5 class="fw-bold text-primary mb-1">Integrated Roster</h5>
+                    <small class="text-muted text-uppercase tracking-widest font-weight-bold" style="font-size: 0.65rem;">Undergrad & Postgrad</small>
                 </div>
-                <h3 class="h4 font-weight-bold text-dark mb-3">Student Hub</h3>
-                <p class="text-muted mb-4">View your registered subject grades, GPA calculations, track daily attendance, and look up classmate rosters.</p>
-                <a href="{{ url_for('student_login') }}" class="btn btn-success btn-lg w-100 mt-auto rounded-pill py-2">Enter Student Hub</a>
+            </div>
+            <div class="col-6 col-sm-3 col-lg-2">
+                <div class="stat-pill">
+                    <h5 class="fw-bold text-success mb-1">Continuous Grading</h5>
+                    <small class="text-muted text-uppercase tracking-widest font-weight-bold" style="font-size: 0.65rem;">Attendance & Marks Entry</small>
+                </div>
+            </div>
+            <div class="col-6 col-sm-3 col-lg-2">
+                <div class="stat-pill">
+                    <h5 class="fw-bold text-warning mb-1">Digital ID Desk</h5>
+                    <small class="text-muted text-uppercase tracking-widest font-weight-bold" style="font-size: 0.65rem;">Dynamic Student Credentials</small>
+                </div>
             </div>
         </div>
-    </div>
-</div>
 
-<div class="text-center mt-5">
-    <p class="text-muted">New user or need a direct account? <a href="{{ url_for('register') }}" class="text-primary font-weight-bold">Create an account here</a></p>
+        <div class="text-center mt-4">
+            <p class="text-muted small">Need help accessing your portal account? <a href="{{ url_for('register') }}" class="text-primary fw-bold text-decoration-none">Contact the Campus Academic Office</a></p>
+        </div>
+    </div>
 </div>
 {% endblock %}

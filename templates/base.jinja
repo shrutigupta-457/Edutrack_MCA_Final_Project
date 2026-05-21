@@ -10,6 +10,15 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Style CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    {% if session.get('role') == 'admin' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    {% elif session.get('role') == 'teacher' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/teacher.css') }}">
+    {% elif session.get('role') == 'user' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/student.css') }}">
+    {% endif %}
     <style>
         :root {
             --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
@@ -23,36 +32,35 @@
             color: #1e293b;
         }
         .navbar-brand-gradient {
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #ffffff !important;
             font-weight: 700;
         }
-        .premium-navbar {
-            background-color: #ffffff;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            border-bottom: 1px solid #e2e8f0;
+        .custom-navbar {
+            background: var(--primary-gradient);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15);
+            border-bottom: none;
         }
         .nav-link {
             font-weight: 500;
-            color: #475569 !important;
-            transition: color var(--transition-speed) ease;
+            color: rgba(255, 255, 255, 0.8) !important;
+            transition: color var(--transition-speed) ease, opacity var(--transition-speed) ease;
         }
         .nav-link:hover, .nav-link.active {
-            color: #4f46e5 !important;
+            color: #ffffff !important;
+            opacity: 1;
         }
-        .btn-premium {
+        .btn-custom {
             background: var(--primary-gradient);
             color: #ffffff;
             border: none;
             font-weight: 500;
             transition: opacity var(--transition-speed) ease;
         }
-        .btn-premium:hover {
+        .btn-custom:hover {
             opacity: 0.9;
             color: #ffffff;
         }
-        .card-premium {
+        .card-custom {
             border: none;
             border-radius: 12px;
             box-shadow: var(--card-shadow);
@@ -62,42 +70,133 @@
             background: var(--primary-gradient);
             color: #ffffff;
         }
+        
+        /* Custom Footer Overrides */
+        footer {
+            background-color: #0f172a !important; /* Custom dark navy/slate */
+        }
+        footer .footer-text {
+            color: #94a3b8 !important; /* High contrast light slate */
+        }
+        footer .footer-link {
+            color: #94a3b8 !important; /* High contrast light slate */
+            text-decoration: none;
+            transition: all 0.2s ease-in-out;
+        }
+        footer .footer-link:hover {
+            color: #38bdf8 !important; /* Beautiful sky blue on hover */
+            padding-left: 4px;
+        }
+        .text-primary-hover:hover {
+            color: #38bdf8 !important;
+            transform: translateY(-2px);
+        }
+        .transition {
+            transition: all 0.2s ease-in-out;
+        }
+        .small-icon {
+            font-size: 0.7rem;
+        }
+        .animate-ping {
+            animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+        @keyframes ping {
+            75%, 100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
     </style>
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg premium-navbar py-3 sticky-top">
+    <nav class="navbar navbar-expand-lg custom-navbar py-3 sticky-top navbar-dark">
         <div class="container">
             <a class="navbar-brand navbar-brand-gradient d-flex align-items-center gap-2" href="{{ url_for('home') }}">
-                <i class="fa-solid fa-graduation-cap text-primary"></i>
-                <span>EduTrack ERP</span>
+                <i class="fa-solid fa-graduation-cap text-white"></i>
+                <span class="text-white">EduTrack ERP</span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1 me-3">
                     {% if session.get('user_id') %}
                         {% if session.get('role') == 'admin' %}
-                            <li class="nav-item"><a href="{{ url_for('admin_dashboard') }}" class="nav-link"><i class="fa-solid fa-gauge me-1"></i> Dashboard</a></li>
-                            <li class="nav-item"><a href="{{ url_for('teacher_list') }}" class="nav-link"><i class="fa-solid fa-chalkboard-user me-1"></i> Teachers</a></li>
-                            <li class="nav-item"><a href="{{ url_for('results_page') }}" class="nav-link"><i class="fa-solid fa-trophy me-1"></i> Results</a></li>
-                            <li class="nav-item"><a href="{{ url_for('view_timetable') }}" class="nav-link"><i class="fa-solid fa-calendar-days"></i> Timetable</a></li>
-                            <li class="nav-item"><a href="{{ url_for('admin_users') }}" class="nav-link"><i class="fa-solid fa-users-gear me-1"></i> Users</a></li>
-                            <li class="nav-item"><a href="{{ url_for('admin_logs') }}" class="nav-link"><i class="fa-solid fa-clock-rotate-left me-1"></i> Logs</a></li>
+                            <li class="nav-item"><a href="{{ url_for('admin_dashboard') }}" class="nav-link {% if request.endpoint == 'admin_dashboard' %}active{% endif %}"><i class="fa-solid fa-gauge me-1"></i> Dashboard</a></li>
+                            <li class="nav-item"><a href="{{ url_for('teacher_list') }}" class="nav-link {% if request.endpoint == 'teacher_list' %}active{% endif %}"><i class="fa-solid fa-chalkboard-user me-1"></i> Teachers</a></li>
+                            <li class="nav-item"><a href="{{ url_for('results_page') }}" class="nav-link {% if request.endpoint == 'results_page' %}active{% endif %}"><i class="fa-solid fa-trophy me-1"></i> Results</a></li>
+                            <li class="nav-item"><a href="{{ url_for('admin_users') }}" class="nav-link {% if request.endpoint == 'admin_users' %}active{% endif %}"><i class="fa-solid fa-users-gear me-1"></i> Users</a></li>
+                            <li class="nav-item"><a href="{{ url_for('admin_requests') }}" class="nav-link {% if request.endpoint == 'admin_requests' %}active{% endif %}"><i class="fa-solid fa-envelope-open-text me-1"></i> Requests</a></li>
+                            <!-- Admin Management Dropdown -->
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fa-solid fa-sliders me-1"></i> Management
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow">
+                                    <li><h6 class="dropdown-header"><i class="fa-solid fa-building-columns me-1"></i> Academic</h6></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('manage_semesters') }}"><i class="fa-solid fa-calendar-alt me-2 text-primary"></i>Semesters</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('manage_exams') }}"><i class="fa-solid fa-file-alt me-2 text-primary"></i>Exams</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('manage_classrooms') }}"><i class="fa-solid fa-door-open me-2 text-primary"></i>Classrooms</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><h6 class="dropdown-header"><i class="fa-solid fa-gear me-1"></i> System</h6></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('admin_notifications') }}"><i class="fa-solid fa-bell me-2 text-warning"></i>Notifications</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('admin_activity_logs') }}"><i class="fa-solid fa-list-check me-2 text-info"></i>Activity Logs</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('admin_backup') }}"><i class="fa-solid fa-database me-2 text-success"></i>Backup & Export</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('admin_settings') }}"><i class="fa-solid fa-cog me-2 text-secondary"></i>Settings</a></li>
+                                </ul>
+                            </li>
                         {% elif session.get('role') == 'teacher' %}
-                            <li class="nav-item"><a href="{{ url_for('teacher_dashboard') }}" class="nav-link"><i class="fa-solid fa-gauge me-1"></i> Dashboard</a></li>
-                            <li class="nav-item"><a href="{{ url_for('mark_attendance') }}" class="nav-link"><i class="fa-solid fa-calendar-check me-1"></i> Mark Attendance</a></li>
-                            <li class="nav-item"><a href="{{ url_for('attendance_report') }}" class="nav-link"><i class="fa-solid fa-chart-line me-1"></i> Reports</a></li>
-                            <li class="nav-item"><a href="{{ url_for('enter_marks') }}" class="nav-link"><i class="fa-solid fa-pen-to-square me-1"></i> Enter Marks</a></li>
-                            <li class="nav-item"><a href="{{ url_for('view_timetable') }}" class="nav-link"><i class="fa-solid fa-calendar-days me-1"></i> Timetable</a></li>
+                            <li class="nav-item"><a href="{{ url_for('teacher_dashboard') }}" class="nav-link {% if request.endpoint == 'teacher_dashboard' %}active{% endif %}"><i class="fa-solid fa-gauge me-1"></i> Dashboard</a></li>
+                            <li class="nav-item"><a href="{{ url_for('mark_attendance') }}" class="nav-link {% if request.endpoint == 'mark_attendance' %}active{% endif %}"><i class="fa-solid fa-calendar-check me-1"></i> Attendance</a></li>
+                            <li class="nav-item"><a href="{{ url_for('enter_marks') }}" class="nav-link {% if request.endpoint == 'enter_marks' %}active{% endif %}"><i class="fa-solid fa-pen-to-square me-1"></i> Marks</a></li>
+                            <!-- Teacher Features Dropdown -->
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fa-solid fa-ellipsis me-1"></i> More
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow">
+                                    <li><a class="dropdown-item" href="{{ url_for('teacher_timetable') }}"><i class="fa-solid fa-calendar-week me-2 text-primary"></i>My Timetable</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('teacher_classes') }}"><i class="fa-solid fa-chalkboard me-2 text-primary"></i>My Classes</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('teacher_students') }}"><i class="fa-solid fa-users me-2 text-primary"></i>Student List</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('attendance_report') }}"><i class="fa-solid fa-chart-line me-2 text-info"></i>Attendance Report</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('student_performance') }}"><i class="fa-solid fa-chart-bar me-2 text-success"></i>Performance Analytics</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('assignment_upload') }}"><i class="fa-solid fa-upload me-2 text-warning"></i>Upload Assignment</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('teacher_notifications') }}"><i class="fa-solid fa-bell me-2 text-warning"></i>Notifications</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('leave_request') }}"><i class="fa-solid fa-calendar-minus me-2 text-danger"></i>Leave Request</a></li>
+                                </ul>
+                            </li>
                         {% else %}
-                            <li class="nav-item"><a href="{{ url_for('user_dashboard') }}" class="nav-link"><i class="fa-solid fa-gauge me-1"></i> Dashboard</a></li>
-                            <li class="nav-item"><a href="{{ url_for('results_page') }}" class="nav-link"><i class="fa-solid fa-trophy me-1"></i> Results</a></li>
-                            <li class="nav-item"><a href="{{ url_for('view_timetable') }}" class="nav-link"><i class="fa-solid fa-calendar-days me-1"></i> Timetable</a></li>
-                            <li class="nav-item"><a href="{{ url_for('help_faq') }}" class="nav-link"><i class="fa-solid fa-circle-question me-1"></i> Help</a></li>
-                            <li class="nav-item"><a href="{{ url_for('contact_admin') }}" class="nav-link"><i class="fa-solid fa-envelope me-1"></i> Contact</a></li>
+                            <li class="nav-item"><a href="{{ url_for('user_dashboard') }}" class="nav-link {% if request.endpoint == 'user_dashboard' %}active{% endif %}"><i class="fa-solid fa-gauge me-1"></i> Dashboard</a></li>
+                            <li class="nav-item"><a href="{{ url_for('results_page') }}" class="nav-link {% if request.endpoint == 'results_page' %}active{% endif %}"><i class="fa-solid fa-trophy me-1"></i> Results</a></li>
+                            <li class="nav-item"><a href="{{ url_for('view_timetable') }}" class="nav-link {% if request.endpoint == 'view_timetable' %}active{% endif %}"><i class="fa-solid fa-calendar-days me-1"></i> Timetable</a></li>
+                            <!-- Student Features Dropdown -->
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fa-solid fa-ellipsis me-1"></i> More
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow">
+                                    <li><h6 class="dropdown-header"><i class="fa-solid fa-book me-1"></i> Academics</h6></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('attendance_history') }}"><i class="fa-solid fa-calendar-check me-2 text-success"></i>Attendance History</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('marks_history') }}"><i class="fa-solid fa-scroll me-2 text-primary"></i>Marks History</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('assignment_submission') }}"><i class="fa-solid fa-paper-plane me-2 text-info"></i>Assignments</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><h6 class="dropdown-header"><i class="fa-solid fa-folder me-1"></i> Services</h6></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('student_notifications') }}"><i class="fa-solid fa-bell me-2 text-warning"></i>Notifications</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('fee_status') }}"><i class="fa-solid fa-indian-rupee-sign me-2 text-danger"></i>Fee Status</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('achievement_badges') }}"><i class="fa-solid fa-award me-2 text-warning"></i>Badges</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('download_reports') }}"><i class="fa-solid fa-file-download me-2 text-success"></i>Download Reports</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('help_faq') }}"><i class="fa-solid fa-circle-question me-2 text-muted"></i>Help & FAQ</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('contact_admin') }}"><i class="fa-solid fa-envelope me-2 text-muted"></i>Contact Admin</a></li>
+                                </ul>
+                            </li>
                         {% endif %}
+                    {% else %}
+                        <li class="nav-item"><a href="{{ url_for('home') }}" class="nav-link {% if request.endpoint == 'home' %}active{% endif %}"><i class="fa-solid fa-house me-1"></i> Home</a></li>
+                        <li class="nav-item"><a href="{{ url_for('student_login') }}" class="nav-link {% if request.endpoint == 'student_login' %}active{% endif %}"><i class="fa-solid fa-user-graduate me-1"></i> Student Portal</a></li>
+                        <li class="nav-item"><a href="{{ url_for('login') }}" class="nav-link {% if request.endpoint == 'login' %}active{% endif %}"><i class="fa-solid fa-user-shield me-1"></i> Staff Portal</a></li>
                     {% endif %}
                 </ul>
                 <div class="d-flex align-items-center gap-3">
@@ -114,8 +213,8 @@
                             </ul>
                         </div>
                     {% else %}
-                        <a href="{{ url_for('login') }}" class="btn btn-outline-secondary px-4">Login</a>
-                        <a href="{{ url_for('register') }}" class="btn btn-premium px-4">Register</a>
+                        <a href="{{ url_for('login') }}" class="btn btn-outline-light px-4">Login</a>
+                        <a href="{{ url_for('register') }}" class="btn btn-light text-primary px-4 fw-bold">Register</a>
                     {% endif %}
                 </div>
             </div>
@@ -123,34 +222,202 @@
     </nav>
 
     <!-- Main Content Container -->
-    <div class="container my-4">
-        <!-- Flash Messages -->
-        <div class="row">
-            <div class="col-12">
-                {% with messages = get_flashed_messages(with_categories=true) %}
-                    {% if messages %}
-                        {% for category, message in messages %}
-                            {% set alert_class = 'danger' if category == 'error' else category %}
-                            <div class="alert alert-{{ alert_class }} alert-dismissible fade show shadow-sm" role="alert">
-                                <div class="d-flex align-items-center gap-2">
-                                    {% if category == 'success' %}
-                                        <i class="fa-solid fa-circle-check fs-5"></i>
-                                    {% elif category == 'error' %}
-                                        <i class="fa-solid fa-circle-xmark fs-5"></i>
-                                    {% else %}
-                                        <i class="fa-solid fa-circle-info fs-5"></i>
-                                    {% endif %}
-                                    <span>{{ message }}</span>
+    <main class="flex-grow-1 my-4">
+        <div class="container">
+            <!-- Flash Messages -->
+            <div class="row">
+                <div class="col-12">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                {% set alert_class = 'danger' if category == 'error' else category %}
+                                <div class="alert alert-{{ alert_class }} alert-dismissible fade show shadow-sm" role="alert">
+                                    <div class="d-flex align-items-center gap-2">
+                                        {% if category == 'success' %}
+                                            <i class="fa-solid fa-circle-check fs-5"></i>
+                                        {% elif category == 'error' %}
+                                            <i class="fa-solid fa-circle-xmark fs-5"></i>
+                                        {% else %}
+                                            <i class="fa-solid fa-circle-info fs-5"></i>
+                                        {% endif %}
+                                        <span>{{ message }}</span>
+                                    </div>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                                 </div>
-                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                            </div>
-                        {% endfor %}
-                    {% endif %}
-                {% endwith %}
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+                </div>
+            </div>
+
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5 mt-auto border-top border-primary border-3">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Brand Section -->
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="text-white mb-3 d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap text-primary fs-4"></i>
+                        <span class="fw-bold tracking-wide">EduTrack ERP</span>
+                    </h5>
+                    <p class="footer-text small">
+                        A robust, institutional-grade Academic Enterprise Resource Planning suite. Formulated to streamline curriculum records, automate daily attendance logging, manage examination marks, and verify student credentials securely.
+                    </p>
+                </div>
+
+                <!-- Quick Navigation Links -->
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6 class="text-white mb-3 fw-bold">Academic Portals</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        {% if session.get('user_id') %}
+                            {% if session.get('role') == 'admin' %}
+                                <li><a href="{{ url_for('admin_dashboard') }}" class="footer-link"><i class="fa-solid fa-chevron-right me-1 small-icon"></i> Dashboard</a></li>
+                                <li><a href="{{ url_for('teacher_list') }}" class="footer-link"><i class="fa-solid fa-chevron-right me-1 small-icon"></i> Teachers</a></li>
+                                <li><a href="{{ url_for('results_page') }}" class="footer-link"><i class="fa-solid fa-chevron-right me-1 small-icon"></i> Results</a></li>
+                            {% elif session.get('role') == 'teacher' %}
+                                <li><a href="{{ url_for('teacher_dashboard') }}" class="footer-link"><i class="fa-solid fa-chevron-right me-1 small-icon"></i> Dashboard</a></li>
+                                <li><a href="{{ url_for('mark_attendance') }}" class="footer-link"><i class="fa-solid fa-chevron-right me-1 small-icon"></i> Attendance</a></li>
+                                <li><a href="{{ url_for('enter_marks') }}" class="footer-link"><i class="fa-solid fa-chevron-right me-1 small-icon"></i> Enter Marks</a></li>
+                            {% else %}
+                                <li><a href="{{ url_for('user_dashboard') }}" class="footer-link"><i class="fa-solid fa-chevron-right me-1 small-icon"></i> Dashboard</a></li>
+                                <li><a href="{{ url_for('results_page') }}" class="footer-link"><i class="fa-solid fa-chevron-right me-1 small-icon"></i> Grades</a></li>
+                                <li><a href="{{ url_for('view_timetable') }}" class="footer-link"><i class="fa-solid fa-chevron-right me-1 small-icon"></i> Schedule</a></li>
+                            {% endif %}
+                        {% else %}
+                            <li><a href="{{ url_for('login') }}" class="footer-link"><i class="fa-solid fa-chevron-right me-1 small-icon"></i> Faculty & Staff Login</a></li>
+                            <li><a href="{{ url_for('student_login') }}" class="footer-link"><i class="fa-solid fa-chevron-right me-1 small-icon"></i> Student Portal Login</a></li>
+                            <li><a href="{{ url_for('register') }}" class="footer-link"><i class="fa-solid fa-chevron-right me-1 small-icon"></i> Self Registration</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+
+                <!-- Support Section -->
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6 class="text-white mb-3 fw-bold">Support & Resources</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        {% if session.get('user_id') %}
+                            <li><a href="{{ url_for('profile') }}" class="footer-link"><i class="fa-solid fa-chevron-right me-1 small-icon"></i> My Profile</a></li>
+                            <li><a href="{{ url_for('change_password') }}" class="footer-link"><i class="fa-solid fa-chevron-right me-1 small-icon"></i> Password</a></li>
+                            {% if session.get('role') != 'admin' %}
+                                <li><a href="{{ url_for('help_faq') }}" class="footer-link"><i class="fa-solid fa-chevron-right me-1 small-icon"></i> Help & FAQs</a></li>
+                                <li><a href="{{ url_for('contact_admin') }}" class="footer-link"><i class="fa-solid fa-chevron-right me-1 small-icon"></i> Contact Coordinator</a></li>
+                            {% endif %}
+                        {% else %}
+                            <li><a href="{{ url_for('forgot_password') }}" class="footer-link"><i class="fa-solid fa-chevron-right me-1 small-icon"></i> Recover Account</a></li>
+                            <li><a href="#" class="footer-link" data-bs-toggle="modal" data-bs-target="#quickHelpModal"><i class="fa-solid fa-chevron-right me-1 small-icon"></i> Institutional FAQ</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+
+                <!-- Contact & System Status -->
+                <div class="col-lg-4 col-md-6">
+                    <h6 class="text-white mb-3 fw-bold">Academic Helpdesk</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small mb-3">
+                        <li class="footer-text"><i class="fa-solid fa-envelope text-primary me-2"></i> support@edutrack-erp.edu</li>
+                        <li class="footer-text"><i class="fa-solid fa-phone text-primary me-2"></i> +91 (011) 2766-7725 ext. 100</li>
+                        <li class="footer-text"><i class="fa-solid fa-location-dot text-primary me-2"></i> Main Block, Central Administrative Complex</li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="border-secondary my-4 opacity-50">
+
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
+                <p class="footer-text small mb-0">&copy; 2026 EduTrack ERP. All academic student and course records are protected under institutional guidelines.</p>
+                <div class="d-flex gap-3 small">
+                    <a href="#" class="footer-link" data-bs-toggle="modal" data-bs-target="#privacyModal">Data Privacy Policy</a>
+                    <span class="footer-text">|</span>
+                    <a href="#" class="footer-link" data-bs-toggle="modal" data-bs-target="#termsModal">Academic Terms</a>
+                </div>
             </div>
         </div>
+    </footer>
 
-        {% block content %}{% endblock %}
+    <!-- Modals for Footer Links -->
+    <!-- Privacy Policy Modal -->
+    <div class="modal fade" id="privacyModal" tabindex="-1" aria-labelledby="privacyModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content card-custom border-0 shadow-lg">
+                <div class="modal-header border-0 bg-light-subtle rounded-top py-3 px-4">
+                    <h5 class="modal-title fw-bold text-dark d-flex align-items-center gap-2" id="privacyModalLabel">
+                        <i class="fa-solid fa-shield-halved text-primary"></i> Privacy Policy
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 text-secondary small">
+                    <p class="fw-bold text-dark">Effective Date: May 17, 2026</p>
+                    <p>At EduTrack ERP, we prioritize the protection and confidentiality of institutional, teacher, and student data. This policy outlines how academic information is managed within our platform.</p>
+                    <h6 class="fw-bold text-dark mt-3">1. Information Collection</h6>
+                    <p>We process database records including student rosters (name, year, contact information), academic grades, daily attendance records, class schedules, and teacher assignment records to ensure correct academic performance tracking.</p>
+                    <h6 class="fw-bold text-dark mt-3">2. Data Security & Storage</h6>
+                    <p>All database instances and application sessions are encrypted. Passwords are securely hashed using state-of-the-art PBKDF2 hashing algorithms. We do not sell or lease student or staff data to third-party advertisers.</p>
+                    <h6 class="fw-bold text-dark mt-3">3. Access & Control</h6>
+                    <p>Roles (Admin, Teacher, Student) govern database permissions. Student records are secure and read-only for students, editable only by authorized teachers and administrators.</p>
+                </div>
+                <div class="modal-footer border-0 p-3 bg-light-subtle rounded-bottom px-4">
+                    <button type="button" class="btn btn-custom px-4 rounded-pill" data-bs-dismiss="modal">I Understand</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms of Service Modal -->
+    <div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content card-custom border-0 shadow-lg">
+                <div class="modal-header border-0 bg-light-subtle rounded-top py-3 px-4">
+                    <h5 class="modal-title fw-bold text-dark d-flex align-items-center gap-2" id="termsModalLabel">
+                        <i class="fa-solid fa-file-contract text-primary"></i> Terms of Service
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 text-secondary small">
+                    <p class="fw-bold text-dark">Effective Date: May 17, 2026</p>
+                    <p>Welcome to EduTrack ERP. By accessing our platform, you agree to the following terms governing administrative and academic usage.</p>
+                    <h6 class="fw-bold text-dark mt-3">1. Platform Eligibility</h6>
+                    <p>This system is restricted to registered students, teachers, and administrators. Unauthorized access attempts violate network security protocols and are logged in our persistent audit trails.</p>
+                    <h6 class="fw-bold text-dark mt-3">2. Code of Conduct</h6>
+                    <p>Staff and students must ensure that information supplied to the directory is accurate. Falsification of academic marks or daily attendance status constitutes academic dishonesty.</p>
+                    <h6 class="fw-bold text-dark mt-3">3. Disclaimers</h6>
+                    <p>EduTrack ERP is provided on an "as-is" and "as-available" basis for institutional demonstration and development. Scheduled system timetables and roster records should be verified with university coordinators.</p>
+                </div>
+                <div class="modal-footer border-0 p-3 bg-light-subtle rounded-bottom px-4">
+                    <button type="button" class="btn btn-custom px-4 rounded-pill" data-bs-dismiss="modal">Accept Terms</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Direct Support Modal -->
+    <div class="modal fade" id="quickHelpModal" tabindex="-1" aria-labelledby="quickHelpModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content card-custom border-0 shadow-lg">
+                <div class="modal-header border-0 bg-light-subtle rounded-top py-3 px-4">
+                    <h5 class="modal-title fw-bold text-dark d-flex align-items-center gap-2" id="quickHelpModalLabel">
+                        <i class="fa-solid fa-circle-question text-primary"></i> Support Portal
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 text-center">
+                    <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center mx-auto mb-4 shadow-sm" style="width: 70px; height: 70px; font-size: 2.2rem;">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2">Need Immediate Support?</h5>
+                    <p class="text-muted small mb-4">Please log in to your account and navigate to the <strong>Contact Admin</strong> section to open an official support ticket. If you cannot log in, contact the IT desk directly.</p>
+                    <div class="d-flex flex-column gap-2 text-start bg-light rounded p-3 small border">
+                        <div><i class="fa-solid fa-phone text-primary me-2"></i> <strong>Support Hotline:</strong> +1 (800) 555-0199</div>
+                        <div><i class="fa-solid fa-envelope text-primary me-2"></i> <strong>Email:</strong> admin@edutrack.com</div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 p-3 bg-light-subtle rounded-bottom px-4">
+                    <button type="button" class="btn btn-custom px-4 rounded-pill" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Bootstrap 5 Bundle JS -->

@@ -1,0 +1,88 @@
+{% extends "base.jinja" %}
+
+{% block title %}Upload Assignment{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h3 class="fw-bold"><i class="fas fa-upload me-2 text-primary"></i>Upload Assignment</h3>
+        <p class="text-muted">Create and assign homework or study material for your students.</p>
+    </div>
+    <div class="col-md-4 text-end">
+        <button class="btn btn-custom px-4" data-bs-toggle="modal" data-bs-target="#addAssignmentModal">
+            <i class="fas fa-plus me-2"></i>New Assignment
+        </button>
+    </div>
+</div>
+
+<div class="card card-custom">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Course</th>
+                    <th>Due Date</th>
+                    <th>Submissions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in assignments %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td class="fw-bold">{{ a.title }}</td>
+                    <td>{{ a.course.name if a.course else 'N/A' }}</td>
+                    <td>{{ a.due_date.strftime('%d %b %Y') }}</td>
+                    <td><span class="badge bg-info">{{ a.submission_count }} submitted</span></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center py-4 text-muted">No assignments uploaded yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Add Assignment Modal -->
+<div class="modal fade" id="addAssignmentModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content card-custom border-0 shadow">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold"><i class="fas fa-file-circle-plus text-primary me-2"></i>Create Assignment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('assignment_upload') }}">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Assignment Title</label>
+                        <input type="text" name="title" class="form-control" placeholder="e.g. Data Structures Lab 3" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Description</label>
+                        <textarea name="description" class="form-control" rows="3" placeholder="Instructions for students..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Course</label>
+                        <select name="course_id" class="form-select" required>
+                            <option value="">Select Course</option>
+                            {% for c in courses %}
+                            <option value="{{ c.id }}">{{ c.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Due Date</label>
+                        <input type="date" name="due_date" class="form-control" required>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="submit" class="btn btn-custom px-4">Upload Assignment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

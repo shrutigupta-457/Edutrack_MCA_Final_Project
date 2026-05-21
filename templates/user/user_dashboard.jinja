@@ -12,7 +12,7 @@
 
 <!-- Personal Progress Card (Shows if linked to a Student record) -->
 {% if my_record %}
-<div class="card card-premium shadow-sm border-0 mb-4 overflow-hidden border-start border-success border-4" style="background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);">
+<div class="card card-custom shadow-sm border-0 mb-4 overflow-hidden border-start border-success border-4" style="background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);">
     <div class="card-body p-4 p-md-5">
         <div class="d-flex align-items-start justify-content-between flex-wrap gap-3 mb-4">
             <div>
@@ -82,11 +82,38 @@
     </div>
 </div>
 {% else %}
-<div class="alert alert-warning border-0 rounded-4 shadow-sm py-4 px-4 d-flex align-items-center gap-3 mb-4" role="alert">
-    <i class="fa-solid fa-circle-exclamation fs-2 text-warning"></i>
-    <div>
+<div class="alert alert-warning border-0 rounded-4 shadow-sm py-4 px-4 d-flex align-items-start gap-3 mb-4" role="alert">
+    <i class="fa-solid fa-circle-exclamation fs-2 text-warning mt-1"></i>
+    <div class="w-100">
         <h4 class="h5 font-weight-bold alert-heading mb-1">Portal Account Not Linked</h4>
-        <p class="mb-0 text-muted">You are currently registered as a guest user. Please contact an institution administrator or teacher to link your username with a valid Student record.</p>
+        <p class="mb-3 text-muted">You are currently registered as a guest user. Please contact an institution administrator or submit a request to link your username with a valid Student record.</p>
+        
+        {% if pending_request %}
+            <div class="d-inline-flex align-items-center gap-2 bg-warning bg-opacity-25 text-dark px-3 py-2 rounded-pill font-weight-bold shadow-sm border border-warning border-opacity-50">
+                <i class="fa-solid fa-hourglass-half text-warning"></i> Your linking request is pending admin approval.
+            </div>
+        {% else %}
+            <div class="card border-warning border-opacity-50 shadow-sm">
+                <div class="card-header bg-warning bg-opacity-10 border-0 py-2">
+                    <span class="font-weight-bold text-dark small"><i class="fa-solid fa-paper-plane text-warning me-1"></i> Send Link Request to Admin</span>
+                </div>
+                <div class="card-body py-3">
+                    <form action="{{ url_for('request_link') }}" method="POST" class="row g-2 align-items-end">
+                        <div class="col-md-5">
+                            <label class="form-label small text-muted mb-1">Your Full Name</label>
+                            <input type="text" name="real_name" class="form-control form-control-sm border-warning-subtle" required placeholder="e.g. John Doe">
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label small text-muted mb-1">Course & Year / Roll No.</label>
+                            <input type="text" name="course_info" class="form-control form-control-sm border-warning-subtle" required placeholder="e.g. B.Tech CS 2nd Year">
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-warning btn-sm w-100 font-weight-bold"><i class="fa-solid fa-paper-plane"></i> Send</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        {% endif %}
     </div>
 </div>
 {% endif %}
@@ -95,7 +122,7 @@
 <div class="row g-4 mb-4">
     <!-- Stat 1: Total Batch Students -->
     <div class="col-md-6">
-        <div class="card card-premium shadow-sm border-0 h-100 p-3">
+        <div class="card card-custom shadow-sm border-0 h-100 p-3">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
                     <span class="text-muted text-uppercase small font-weight-bold d-block mb-1">Batch Roster Size</span>
@@ -110,7 +137,7 @@
     
     <!-- Stat 2: Avg Batch Attendance -->
     <div class="col-md-6">
-        <div class="card card-premium shadow-sm border-0 h-100 p-3">
+        <div class="card card-custom shadow-sm border-0 h-100 p-3">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
                     <span class="text-muted text-uppercase small font-weight-bold d-block mb-1">Average Batch Attendance</span>
@@ -125,7 +152,7 @@
 </div>
 
 <!-- Classmate Directory / Student records -->
-<div class="card card-premium shadow-sm border-0 overflow-hidden mb-4">
+<div class="card card-custom shadow-sm border-0 overflow-hidden mb-4">
     <div class="card-header bg-white border-0 py-3 d-flex align-items-center justify-content-between flex-wrap gap-3">
         <h3 class="h5 font-weight-bold text-dark mb-0"><i class="fa-solid fa-folder-open text-primary me-1"></i> Class Roster & Directory</h3>
         <form method="GET" action="{{ url_for('user_dashboard') }}" class="d-flex gap-2">

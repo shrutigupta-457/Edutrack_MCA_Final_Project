@@ -1,0 +1,75 @@
+{% extends "base.jinja" %}
+
+{% block title %}Database Backup{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h3 class="fw-bold"><i class="fas fa-database me-2 text-primary"></i>Database Backup & Export</h3>
+        <p class="text-muted">Download database exports and manage backup operations.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card card-custom text-center p-4">
+            <i class="fas fa-users fa-3x text-primary mb-3"></i>
+            <h5 class="fw-bold">Export Students</h5>
+            <p class="text-muted small">Download all student records as CSV</p>
+            <a href="{{ url_for('export_students') }}" class="btn btn-custom w-100">
+                <i class="fas fa-download me-2"></i>Download CSV
+            </a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-custom text-center p-4">
+            <i class="fas fa-chalkboard-user fa-3x text-warning mb-3"></i>
+            <h5 class="fw-bold">Export Teachers</h5>
+            <p class="text-muted small">Download all teacher records as CSV</p>
+            <a href="{{ url_for('export_teachers') }}" class="btn btn-outline-warning w-100">
+                <i class="fas fa-download me-2"></i>Download CSV
+            </a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-custom text-center p-4">
+            <i class="fas fa-clock-rotate-left fa-3x text-success mb-3"></i>
+            <h5 class="fw-bold">Export Activity Logs</h5>
+            <p class="text-muted small">Download audit trail as CSV</p>
+            <a href="{{ url_for('export_logs') }}" class="btn btn-outline-success w-100">
+                <i class="fas fa-download me-2"></i>Download CSV
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="card card-custom mt-4 p-4">
+    <h5 class="fw-bold mb-3"><i class="fas fa-info-circle text-primary me-2"></i>Database Information</h5>
+    <div class="row g-3">
+        <div class="col-md-3">
+            <div class="bg-light rounded p-3 text-center">
+                <h4 class="fw-bold text-primary mb-0">{{ total_students }}</h4>
+                <small class="text-muted">Students</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="bg-light rounded p-3 text-center">
+                <h4 class="fw-bold text-warning mb-0">{{ total_teachers }}</h4>
+                <small class="text-muted">Teachers</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="bg-light rounded p-3 text-center">
+                <h4 class="fw-bold text-success mb-0">{{ total_users }}</h4>
+                <small class="text-muted">User Accounts</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="bg-light rounded p-3 text-center">
+                <h4 class="fw-bold text-info mb-0">{{ total_logs }}</h4>
+                <small class="text-muted">Activity Logs</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

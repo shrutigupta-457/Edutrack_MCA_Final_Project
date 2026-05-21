@@ -1,0 +1,59 @@
+{% extends "base.jinja" %}
+
+{% block title %}Attendance History{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h3 class="fw-bold"><i class="fas fa-calendar-check me-2 text-primary"></i>Attendance History</h3>
+        <p class="text-muted">Your complete daily attendance log.</p>
+    </div>
+    <div class="col-md-4 text-end">
+        {% if my_record %}
+        <div class="card card-custom p-3 d-inline-block">
+            <span class="text-muted small">Overall:</span>
+            <span class="fw-bold text-primary fs-5 ms-1">{{ my_record.attendance }}%</span>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% if attendance_records %}
+<div class="card card-custom">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Date</th>
+                    <th>Day</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in attendance_records %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ a.date.strftime('%d %b %Y') }}</td>
+                    <td>{{ a.date.strftime('%A') }}</td>
+                    <td>
+                        {% if a.status == 'Present' %}
+                            <span class="badge bg-success"><i class="fas fa-check me-1"></i>Present</span>
+                        {% else %}
+                            <span class="badge bg-danger"><i class="fas fa-times me-1"></i>Absent</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="card card-custom p-5 text-center">
+    <i class="fas fa-clipboard-list fa-3x text-muted mb-3"></i>
+    <h5 class="text-muted">No attendance records found</h5>
+    <p class="text-muted">Your attendance history will appear here once recorded by a teacher.</p>
+</div>
+{% endif %}
+{% endblock %}

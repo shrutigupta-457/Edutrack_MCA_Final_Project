@@ -1,0 +1,77 @@
+{% extends "base.jinja" %}
+
+{% block title %}Manage Classrooms{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h3 class="fw-bold"><i class="fas fa-door-open me-2 text-primary"></i>Classroom Management</h3>
+        <p class="text-muted">Manage classroom allocation, capacity, and building assignments.</p>
+    </div>
+    <div class="col-md-4 text-end">
+        <button class="btn btn-custom px-4" data-bs-toggle="modal" data-bs-target="#addClassroomModal">
+            <i class="fas fa-plus me-2"></i>Add Classroom
+        </button>
+    </div>
+</div>
+
+<div class="card card-custom">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Room Number</th>
+                    <th>Building</th>
+                    <th>Capacity</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for room in classrooms %}
+                <tr>
+                    <td>{{ room.id }}</td>
+                    <td class="fw-bold">{{ room.room_number }}</td>
+                    <td>{{ room.building }}</td>
+                    <td><span class="badge bg-primary">{{ room.capacity }} seats</span></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="text-center py-4 text-muted">No classrooms added yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Add Classroom Modal -->
+<div class="modal fade" id="addClassroomModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content card-custom border-0 shadow">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold"><i class="fas fa-door-open text-primary me-2"></i>Add Classroom</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('manage_classrooms') }}">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Room Number</label>
+                        <input type="text" name="room_number" class="form-control" placeholder="e.g. A-101" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Building</label>
+                        <input type="text" name="building" class="form-control" placeholder="e.g. Main Block" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Seating Capacity</label>
+                        <input type="number" name="capacity" class="form-control" placeholder="e.g. 60" required>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="submit" class="btn btn-custom px-4">Add Classroom</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

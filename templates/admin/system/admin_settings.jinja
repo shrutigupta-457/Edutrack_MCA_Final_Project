@@ -1,0 +1,64 @@
+{% extends "base.jinja" %}
+
+{% block title %}System Settings{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h3 class="fw-bold"><i class="fas fa-cog me-2 text-primary"></i>System Settings</h3>
+        <p class="text-muted">Configure application-wide settings and preferences.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card card-custom p-4">
+            <h5 class="fw-bold mb-3"><i class="fas fa-university text-primary me-2"></i>Institution Details</h5>
+            <form method="POST" action="{{ url_for('admin_settings') }}">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Institution Name</label>
+                    <input type="text" class="form-control" name="institution_name" value="EduTrack University">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Contact Email</label>
+                    <input type="email" class="form-control" name="contact_email" value="admin@edutrack.com">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Academic Year</label>
+                    <input type="text" class="form-control" name="academic_year" value="2025-2026">
+                </div>
+                <button type="submit" class="btn btn-custom px-4"><i class="fas fa-save me-2"></i>Save Changes</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card card-custom p-4 mb-4">
+            <h5 class="fw-bold mb-3"><i class="fas fa-shield-alt text-success me-2"></i>Security Settings</h5>
+            <div class="form-check form-switch mb-3">
+                <input class="form-check-input" type="checkbox" id="enforceStrongPass" checked>
+                <label class="form-check-label" for="enforceStrongPass">Enforce strong passwords</label>
+            </div>
+            <div class="form-check form-switch mb-3">
+                <input class="form-check-input" type="checkbox" id="activityLogging" checked>
+                <label class="form-check-label" for="activityLogging">Enable activity logging</label>
+            </div>
+            <div class="form-check form-switch mb-3">
+                <input class="form-check-input" type="checkbox" id="autoLogout">
+                <label class="form-check-label" for="autoLogout">Auto-logout after 30 minutes</label>
+            </div>
+        </div>
+        <div class="card card-custom p-4">
+            <h5 class="fw-bold mb-3"><i class="fas fa-palette text-warning me-2"></i>Display Preferences</h5>
+            <div class="mb-3">
+                <label class="form-label fw-bold">Default Records Per Page</label>
+                <select class="form-select" name="records_per_page">
+                    <option>10</option>
+                    <option selected>25</option>
+                    <option>50</option>
+                    <option>100</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

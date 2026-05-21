@@ -14,7 +14,7 @@
 </div>
 
 <!-- Filters Bar -->
-<div class="card card-premium shadow-sm border-0 mb-4">
+<div class="card card-custom shadow-sm border-0 mb-4">
     <div class="card-body p-4">
         <form method="GET" action="{{ url_for('attendance_report') }}" class="row g-3 align-items-end">
             <div class="col-md-4">
@@ -31,7 +31,7 @@
                 </select>
             </div>
             <div class="col-md-4 d-flex gap-2">
-                <button type="submit" class="btn btn-premium flex-grow-1"><i class="fa-solid fa-filter me-1"></i> Apply Filter</button>
+                <button type="submit" class="btn btn-custom flex-grow-1"><i class="fa-solid fa-filter me-1"></i> Apply Filter</button>
                 <a href="{{ url_for('attendance_report') }}" class="btn btn-outline-secondary"><i class="fa-solid fa-undo me-1"></i> Reset</a>
             </div>
         </form>
@@ -39,7 +39,7 @@
 </div>
 
 <!-- Attendance Roster Logs Table -->
-<div class="card card-premium shadow-sm border-0 overflow-hidden">
+<div class="card card-custom shadow-sm border-0 overflow-hidden">
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
             <thead class="table-light py-3 border-bottom border-2">

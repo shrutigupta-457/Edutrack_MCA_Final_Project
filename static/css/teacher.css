@@ -1,0 +1,41 @@
+/* --- Teacher Role Specific Styles --- */
+
+/* Attendance & Grading Form Grids */
+.attendance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.attendance-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem;
+    background: var(--surface-color);
+    border-radius: 6px;
+    box-shadow: var(--shadow-sm);
+}
+
+.grading-input {
+    width: 80px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 0.25rem;
+}
+
+.grading-input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+/* Quick Actions in Teacher Dashboard */
+.teacher-quick-action {
+    background: linear-gradient(145deg, #ffffff, #f3f4f6);
+    border-left: 4px solid var(--primary-color);
+}
